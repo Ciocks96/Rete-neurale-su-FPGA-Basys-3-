@@ -13,3 +13,7 @@ __pycache__/
 *.runs/
 *.sim/
 python/grafici/
+
+# Appunti personali, non sulla repo
+guida_python.md
+guida_python.pdf
