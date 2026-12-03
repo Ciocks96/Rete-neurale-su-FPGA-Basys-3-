@@ -15,5 +15,7 @@ __pycache__/
 python/grafici/
 
 # Appunti personali, non sulla repo
-guida_python.md
-guida_python.pdf
+spiegazioni/
+
+# Simulazioni con nvc
+.sim/
