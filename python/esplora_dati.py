@@ -24,8 +24,8 @@ print("forma di una immagine   :", d.images[0].shape)
 # 2. Valori dei pixel
 print("\n=== Valori dei pixel ===")
 print("tipo dei numeri         :", d.data.dtype)
-print("valore minimo           :", d.data.min())
-print("valore massimo          :", d.data.max())
+print("valore minimo           :", d.data.min())    # 0 = bianco
+print("valore massimo          :", d.data.max())    # 16 = nero
 valori = np.unique(d.data)                            # valori distinti nel dataset
 print("valori diversi presenti :", valori)
 print("sono tutti interi?      :", np.all(valori == np.round(valori)))

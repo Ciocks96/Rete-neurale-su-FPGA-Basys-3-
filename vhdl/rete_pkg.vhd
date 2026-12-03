@@ -5,8 +5,8 @@
 --   acc1[j] = B1[j] + somma_k pixel[k] * W1[k][j]       k = 0..63, j = 0..15
 --   h[j]    = min(255, max(0, acc1[j]) >> SHIFT)
 --   acc2[c] = B2[c] + somma_j h[j] * W2[j][c]           c = 0..9
---   cifra   = indice del massimo di acc2 (a parit√† vince l'indice pi√π basso)
--- Pixel in ordine riga per riga: il pixel (r, c) dell'immagine 8x8 √® k = 8r + c.
+--   cifra   = indice del massimo di acc2 (a parit‡ vince l'indice pi˘ basso)
+-- Pixel in ordine riga per riga: il pixel (r, c) dell'immagine 8x8 Ë k = 8r + c.
 -- Pesi in complemento a 2; nella riga k, la colonna j occupa i bit
 -- 8j+7 .. 8j (colonna 0 a destra nel valore esadecimale).
 
@@ -117,7 +117,7 @@ package rete_pkg is
     x"E0DCF814F310E9D82E08"  -- 15:    8   46  -40  -23   16  -13   20   -8  -36  -32
   );
 
-  -- Bias, gi√† alla scala degli accumulatori
+  -- Bias, gi‡ alla scala degli accumulatori
   type B1_t is array (0 to N_HID - 1) of integer;
   constant B1 : B1_t := (600, 125, 372, 55, 281, 55, 135, -163, 491, 440, 129, -105, 213, 259, -252, 141);
   type B2_t is array (0 to N_OUT - 1) of integer;
