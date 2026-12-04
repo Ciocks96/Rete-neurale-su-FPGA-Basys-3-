@@ -13,3 +13,9 @@ __pycache__/
 *.runs/
 *.sim/
 python/grafici/
+
+# Appunti personali, non sulla repo
+spiegazioni/
+
+# Simulazioni con nvc
+.sim/
