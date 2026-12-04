@@ -2,8 +2,8 @@ import csv
 from itertools import islice
 import serial
 
-numero_immagine = 12
-porta = "COM5"
+numero_immagine = 448
+porta = "COM4"
 
 with open("pixel_fpga.csv", newline="", encoding="utf-8") as file:
     riga = next(islice(csv.reader(file), numero_immagine - 1, None), None)
@@ -17,7 +17,7 @@ if len(pixel) != 64 or any(not 0 <= valore <= 15 for valore in pixel):
 
 pacchetto = bytes([0x80, *pixel])
 
-with serial.Serial(porta, baudrate=115200, bytesize=8,
+with serial.Serial(porta, baudrate=9600, bytesize=8,
                    parity="N", stopbits=1, write_timeout=1) as uart:
     uart.write(pacchetto)
     uart.flush()
