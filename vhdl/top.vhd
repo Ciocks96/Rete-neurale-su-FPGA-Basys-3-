@@ -1,19 +1,3 @@
--- Top per la Basys 3: riceve un'immagine dal PC sulla seriale e mostra la cifra.
---
---   RsRx ──► uart_rx ──byte──► frame_rx ──start──────► rete ──cifra──► display e LED
---                                 ▲  ◄──occupata──     │
---                       pixels ──► MUX ──pixel─────────┘ (indirizzo)
---
--- Protocollo dal PC: un byte 0x80, poi 64 byte con i pixel (0..15), riga per riga.
--- Baud rate: CLKS_PER_BIT = 100 MHz / baud (10417 per 9600, 868 per 115200),
--- uguale a quello del programma sul PC.
---
--- Uscite:
---   display: la cifra riconosciuta, sulla cifra più a destra (spento fino alla prima immagine)
---   led(3..0): la cifra in binario
---   led(15):   acceso mentre arriva un'immagine
--- btnC: reset.
-
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -21,10 +5,10 @@ use work.rete_pkg.all;
 
 entity top is
   generic (
-    CLKS_PER_BIT : positive := 10417            -- 9600 baud
+    CLKS_PER_BIT : positive := 5208            -- 9600 baud a 50 MHz
   );
   port (
-    clk  : in  std_logic;                       -- 100 MHz, pin W5
+    clk  : in  std_logic;                       -- 100 MHz, pin W5 (RESTA clk!)
     btnC : in  std_logic;                       -- pulsante centrale: reset
     RsRx : in  std_logic;                       -- seriale dal PC (USB-UART)
     led  : out std_logic_vector(15 downto 0);
@@ -36,7 +20,23 @@ end entity top;
 
 architecture rtl of top is
 
-  -- Reset: il pulsante non è sincrono con il clock, quindi passa per due flip-flop
+  ---------------------------------------------------------------------------
+  -- 1. Dichiarazione del Clocking Wizard (VERIFICA LE PORTE NEL FILE .vho!)
+  ---------------------------------------------------------------------------
+  component clk_wiz_50Mhz
+    port (
+      clk_out1 : out std_logic;
+      -- reset    : in  std_logic;   -- scommenta se presente nel .vho (o resetn se attivo basso)
+      -- locked   : out std_logic;   -- scommenta se presente nel .vho
+      clk_in1  : in  std_logic
+    );
+  end component;
+
+  -- Nuovo segnale di clock a 50 MHz
+  signal clk_50 : std_logic;
+  -- signal locked : std_logic;      -- scommenta se usi locked
+
+  -- Reset: il pulsante non � sincrono con il clock, quindi passa per due flip-flop
   signal rst_meta, rst : std_logic := '1';
 
   -- uart_rx -> frame_rx
@@ -59,31 +59,41 @@ architecture rtl of top is
 begin
 
   ---------------------------------------------------------------------------
-  -- Reset sincronizzato
+  -- 2. Istanziazione del Clocking Wizard: 100 MHz (clk) -> 50 MHz (clk_50)
   ---------------------------------------------------------------------------
-  process (clk)
+  u_clk_wiz : clk_wiz_50Mhz
+    port map (
+      clk_in1  => clk,
+      clk_out1 => clk_50
+      -- reset  => '0',              -- se presente nel .vho: '0' se "reset", '1' se "resetn"
+      -- locked => open              -- oppure collegalo a un segnale
+    );
+
+  ---------------------------------------------------------------------------
+  -- 3. Reset sincronizzato (ora usa clk_50!)
+  ---------------------------------------------------------------------------
+  process (clk_50)
   begin
-    if rising_edge(clk) then
+    if rising_edge(clk_50) then
       rst_meta <= btnC;
       rst      <= rst_meta;
     end if;
   end process;
 
   ---------------------------------------------------------------------------
-  -- Ricezione: byte dalla seriale, poi l'immagine intera
+  -- 4. Ricezione: byte dalla seriale, poi l'immagine intera (ora usano clk_50!)
   ---------------------------------------------------------------------------
   u_uart : entity work.uart_rx
     generic map (CLKS_PER_BIT => CLKS_PER_BIT)
-    port map (clk => clk, rst => rst, rx => RsRx,
+    port map (clk => clk_50, rst => rst, rx => RsRx,
               data => byte, data_valid => byte_ok);
 
   u_frame : entity work.frame_rx
-    port map (clk => clk, rst => rst,
+    port map (clk => clk_50, rst => rst,
               rx_byte => byte, rx_valid => byte_ok, core_busy => occupata,
               pixels => pixels, start => start_img, receiving => receiving);
 
-  -- La rete chiede il pixel k con "indirizzo": lo prendiamo dal buffer da 256 bit
-  -- (un MUX 64:1 da 4 bit). Il pixel k occupa i bit 4k+3 .. 4k.
+  -- MUX combinatorio dei pixel (invariato)
   process (pixels, indirizzo)
   begin
     pixel <= (others => '0');
@@ -95,19 +105,16 @@ begin
   end process;
 
   ---------------------------------------------------------------------------
-  -- La rete
+  -- 5. La rete (ora usa clk_50!)
   ---------------------------------------------------------------------------
   u_rete : entity work.rete
-    port map (clk => clk, rst => rst, start => start_img,
+    port map (clk => clk_50, rst => rst, start => start_img,
               indirizzo => indirizzo, pixel => pixel,
               h => open, punteggi => open, cifra => cifra, fine => fine);
 
-  -- "occupata" per frame_rx: va a 1 quando la rete parte (start) e torna a 0
-  -- quando finisce (fine). Finché è a 1, frame_rx tiene fermi i pixel e non
-  -- accetta un'immagine nuova.
-  process (clk)
+  process (clk_50)
   begin
-    if rising_edge(clk) then
+    if rising_edge(clk_50) then
       if rst = '1' then
         occupata <= '0';
         mostra   <= '0';
@@ -125,10 +132,8 @@ begin
   end process;
 
   ---------------------------------------------------------------------------
-  -- Uscite: display a 7 segmenti e LED
+  -- Uscite: display a 7 segmenti e LED (invariato)
   ---------------------------------------------------------------------------
-  -- Accesa solo la cifra più a destra: una cifra sola non ha bisogno di
-  -- multiplexing. Segmenti attivi bassi, nell'ordine g f e d c b a.
   with to_integer(cifra) select
     seg <= "1000000" when 0,
            "1111001" when 1,
