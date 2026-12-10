@@ -1,9 +1,16 @@
 library ieee;
 use ieee.std_logic_1164.all;
 
+-- --------------------------------------------------------------------------
+-- File che legge il segnale dalla USB (pin B18) ed esegue i seguenti tasks:
+-- 1. rileva lo start bit;
+-- 2. campiona gli 8 bit di dati;
+-- 3. segnala al resto del circuito che è arrivato un byte.
+-- --------------------------------------------------------------------------
+
 entity uart_rx is
   generic (
-    CLKS_PER_BIT : positive := 10417  -- 100 MHz / 9600, rounded
+    CLKS_PER_BIT : positive := 5208  -- 100 MHz / 9600, rounded
   );
   port (
     clk        : in  std_logic;
