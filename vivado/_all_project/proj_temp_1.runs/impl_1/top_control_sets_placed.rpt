@@ -1,0 +1,167 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.1 (win64) Build 3865809 Sun May  7 15:05:29 MDT 2023
+| Date         : Fri Dec 11 12:05:52 2026
+| Host         : EMA-LAPTOP running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file top_control_sets_placed.rpt
+| Design       : top
+| Device       : xc7a35t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    89 |
+|    Minimum number of control sets                        |    89 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |   281 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    89 |
+| >= 0 to < 4        |     0 |
+| >= 4 to < 6        |    65 |
+| >= 6 to < 8        |     1 |
+| >= 8 to < 10       |    18 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     2 |
+| >= 14 to < 16      |     0 |
+| >= 16              |     3 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               4 |            2 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |              28 |           11 |
+| Yes          | No                    | No                     |             296 |           86 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |             423 |          131 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++--------------------------+------------------------------------------------------+-------------------------------------------------------------+------------------+----------------+--------------+
+|       Clock Signal       |                     Enable Signal                    |                       Set/Reset Signal                      | Slice Load Count | Bel Load Count | Bels / Slice |
++--------------------------+------------------------------------------------------+-------------------------------------------------------------+------------------+----------------+--------------+
+|  u_clk_wiz/inst/clk_out1 |                                                      |                                                             |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[199]                                  | u_frame/image_buffer[199]_i_1_n_0                           |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[167]                                  | u_frame/image_buffer[167]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[103]                                  | u_frame/image_buffer[103]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[3]                                    | u_frame/image_buffer[3]_i_1_n_0                             |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[23]                                   | u_frame/image_buffer[23]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[7]                                    | u_frame/image_buffer[7]_i_1_n_0                             |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[39]                                   | u_frame/image_buffer[39]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[43]                                   | u_frame/image_buffer[43]_i_1_n_0                            |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[55]                                   | u_frame/image_buffer[55]_i_1_n_0                            |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[67]                                   | u_frame/image_buffer[67]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[35]                                   | u_frame/image_buffer[35]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[31]                                   | u_frame/image_buffer[31]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[47]                                   | u_frame/image_buffer[47]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[71]                                   | u_frame/image_buffer[71]_i_1_n_0                            |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[59]                                   | u_frame/image_buffer[59]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[27]                                   | u_frame/image_buffer[27]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[79]                                   | u_frame/image_buffer[79]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[83]                                   | u_frame/image_buffer[83]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[87]                                   | u_frame/image_buffer[87]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[15]                                   | u_frame/image_buffer[15]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[19]                                   | u_frame/image_buffer[19]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[51]                                   | u_frame/image_buffer[51]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[75]                                   | u_frame/image_buffer[75]_i_1_n_0                            |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[11]                                   | u_frame/image_buffer[11]_i_1_n_0                            |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[91]                                   | u_frame/image_buffer[91]_i_1_n_0                            |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[95]                                   | u_frame/image_buffer[95]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[99]                                   | u_frame/image_buffer[99]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[63]                                   | u_frame/image_buffer[63]_i_1_n_0                            |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[159]                                  | u_frame/image_buffer[159]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[251]                                  | u_frame/image_buffer[251]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[183]                                  | u_frame/image_buffer[183]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[191]                                  | u_frame/image_buffer[191]_i_1_n_0                           |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[239]                                  | u_frame/image_buffer[239]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[219]                                  | u_frame/image_buffer[219]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[155]                                  | u_frame/image_buffer[155]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[151]                                  | u_frame/image_buffer[151]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[163]                                  | u_frame/image_buffer[163]_i_1_n_0                           |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[119]                                  | u_frame/image_buffer[119]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[171]                                  | u_frame/image_buffer[171]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[203]                                  | u_frame/image_buffer[203]_i_1_n_0                           |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[243]                                  | u_frame/image_buffer[243]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[247]                                  | u_frame/image_buffer[247]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[255]                                  | u_frame/image_buffer[255]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[123]                                  | u_frame/image_buffer[123]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[175]                                  | u_frame/image_buffer[175]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[135]                                  | u_frame/image_buffer[135]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[207]                                  | u_frame/image_buffer[207]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[179]                                  | u_frame/image_buffer[179]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[115]                                  | u_frame/image_buffer[115]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[139]                                  | u_frame/image_buffer[139]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[187]                                  | u_frame/image_buffer[187]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[111]                                  | u_frame/image_buffer[111]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[127]                                  | u_frame/image_buffer[127]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[107]                                  | u_frame/image_buffer[107]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[143]                                  | u_frame/image_buffer[143]_i_1_n_0                           |                3 |              4 |         1.33 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[195]                                  | u_frame/image_buffer[195]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[211]                                  | u_frame/image_buffer[211]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[215]                                  | u_frame/image_buffer[215]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[223]                                  | u_frame/image_buffer[223]_i_1_n_0                           |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[147]                                  | u_frame/image_buffer[147]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[227]                                  | u_frame/image_buffer[227]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[231]                                  | u_frame/image_buffer[231]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[131]                                  | u_frame/image_buffer[131]_i_1_n_0                           |                2 |              4 |         2.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/p_0_in[235]                                  | u_frame/image_buffer[235]_i_1_n_0                           |                1 |              4 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_frame/pixel_index[5]_i_1_n_0                       | rst                                                         |                2 |              6 |         3.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[0].mac_j/FSM_sequential_stato_reg[1]_rep__0  |                3 |              8 |         2.67 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[6].mac_j/FSM_sequential_stato_reg[1]_rep__0  |                3 |              8 |         2.67 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[7].mac_j/FSM_sequential_stato_reg[1]_rep__0  |                3 |              8 |         2.67 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[2].mac_j/FSM_sequential_stato_reg[1]_rep__0  |                2 |              8 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[4].mac_j/FSM_sequential_stato_reg[1]_rep__0  |                3 |              8 |         2.67 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[3].mac_j/FSM_sequential_stato_reg[1]_rep__0  |                2 |              8 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[10].mac_j/FSM_sequential_stato_reg[1]_rep__0 |                1 |              8 |         8.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[11].mac_j/FSM_sequential_stato_reg[1]_rep__0 |                2 |              8 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[5].mac_j/FSM_sequential_stato_reg[1]_rep__0  |                2 |              8 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[12].mac_j/FSM_sequential_stato_reg[1]_rep__0 |                1 |              8 |         8.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[13].mac_j/FSM_sequential_stato_reg[1]_rep__0 |                2 |              8 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[14].mac_j/FSM_sequential_stato_reg[1]_rep__1 |                1 |              8 |         8.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[15].mac_j/FSM_sequential_stato_reg[1]_rep__1 |                3 |              8 |         2.67 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[1].mac_j/FSM_sequential_stato_reg[1]_rep__0  |                3 |              8 |         2.67 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[9].mac_j/FSM_sequential_stato_reg[1]_rep__0  |                2 |              8 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/h_reg[0][7]_i_2_n_0                           | u_rete/neuroni[8].mac_j/FSM_sequential_stato_reg[1]_rep__0  |                2 |              8 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/cifra_reg[3]_i_1_n_0                          |                                                             |                6 |              8 |         1.33 |
+|  u_clk_wiz/inst/clk_out1 | u_uart/data[7]_i_1_n_0                               | rst                                                         |                2 |              8 |         4.00 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/k[5]_i_1_n_0                                  | rst                                                         |                8 |             12 |         1.50 |
+|  u_clk_wiz/inst/clk_out1 | u_uart/elapsed_1                                     | rst                                                         |                6 |             13 |         2.17 |
+|  u_clk_wiz/inst/clk_out1 |                                                      | rst                                                         |               11 |             28 |         2.55 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/neuroni[11].mac_j/FSM_sequential_stato_reg[2] |                                                             |               30 |            108 |         3.60 |
+|  u_clk_wiz/inst/clk_out1 | u_rete/neuroni[1].mac_j/FSM_sequential_stato_reg[2]  |                                                             |               50 |            180 |         3.60 |
++--------------------------+------------------------------------------------------+-------------------------------------------------------------+------------------+----------------+--------------+
+
+

@@ -1,0 +1,14 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../proj_temp_1.srcs/sources_1/imports/vhdl/rete_pkg.vhd" \
+"../../../../proj_temp_1.srcs/sources_1/imports/Desktop/argmax.vhd" \
+"../../../../proj_temp_1.srcs/sources_1/imports/Downloads/frame_rx.vhd" \
+"../../../../proj_temp_1.srcs/sources_1/imports/Desktop/mac.vhd" \
+"../../../../proj_temp_1.srcs/sources_1/imports/Desktop/relu_sat.vhd" \
+"../../../../proj_temp_1.srcs/sources_1/imports/Desktop/rete.vhd" \
+"../../../../proj_temp_1.srcs/sources_1/imports/Downloads/uart_rx.vhd" \
+"../../../../proj_temp_1.srcs/sources_1/imports/Desktop/top.vhd" \
+"../../../../proj_temp_1.srcs/sim_1/imports/vhdl/tb_top.vhd" \
+
+# Do not sort compile order
+nosort

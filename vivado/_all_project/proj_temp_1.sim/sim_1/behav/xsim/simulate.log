@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+Note: fine simulazione: 450 immagini mandate sulla seriale, 450 cifre giuste su LED e display (uguali al Python)
+Time: 47701 us  Iteration: 0  Process: /tb_top/line__48  File: C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sim_1/imports/vhdl/tb_top.vhd

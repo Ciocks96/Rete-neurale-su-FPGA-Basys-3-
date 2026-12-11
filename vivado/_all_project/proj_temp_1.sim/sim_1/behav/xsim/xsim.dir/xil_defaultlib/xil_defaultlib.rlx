@@ -1,0 +1,13 @@
+0.7
+2020.2
+May  7 2023
+15:24:31
+C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sim_1/imports/vhdl/tb_top.vhd,1796295840,vhdl,,,,tb_top,,,,,,,,
+C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/argmax.vhd,1796295840,vhdl,C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/rete.vhd,,,argmax,,,,,,,,
+C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/mac.vhd,1796295840,vhdl,C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/rete.vhd,,,mac,,,,,,,,
+C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/relu_sat.vhd,1796295840,vhdl,C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/rete.vhd,,,relu_sat,,,,,,,,
+C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/rete.vhd,1796295840,vhdl,C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/top.vhd,,,rete,,,,,,,,
+C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/top.vhd,1796295840,vhdl,C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sim_1/imports/vhdl/tb_top.vhd,,,top,,,,,,,,
+C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Downloads/frame_rx.vhd,1796058123,vhdl,C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/top.vhd,,,frame_rx,,,,,,,,
+C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Downloads/uart_rx.vhd,1796056770,vhdl,C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/top.vhd,,,uart_rx,,,,,,,,
+C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/vhdl/rete_pkg.vhd,1796295840,vhdl,C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/argmax.vhd;C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/mac.vhd;C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/relu_sat.vhd;C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/rete.vhd;C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/top.vhd,,,rete_pkg,,,,,,,,

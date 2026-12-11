@@ -4,14 +4,14 @@ __pycache__/
 *.pyc
 .DS_Store
 # Vivado: file generati
-*.jou
-*.log
-*.str
-*.cache/
-*.hw/
-*.ip_user_files/
-*.runs/
-*.sim/
+# *.jou
+# *.log
+# *.str
+# *.cache/
+# *.hw/
+# *.ip_user_files/
+# *.runs/
+# *.sim/
 python/grafici/
 
 # Appunti personali, non sulla repo

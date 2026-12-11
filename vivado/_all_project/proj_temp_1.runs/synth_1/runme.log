@@ -1,0 +1,404 @@
+
+*** Running vivado
+    with args -log top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source top.tcl
+
+
+ECHO disattivato.
+ECHO disattivato.
+
+****** Vivado v2023.1 (64-bit)
+  **** SW Build 3865809 on Sun May  7 15:05:29 MDT 2023
+  **** IP Build 3864474 on Sun May  7 20:36:21 MDT 2023
+  **** SharedData Build 3865790 on Sun May 07 13:33:03 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source top.tcl -notrace
+create_project: Time (s): cpu = 00:00:06 ; elapsed = 00:00:11 . Memory (MB): peak = 428.199 ; gain = 162.355
+Command: read_checkpoint -auto_incremental -incremental C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/utils_1/imports/synth_1/top.dcp
+INFO: [Vivado 12-5825] Read reference checkpoint from C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/utils_1/imports/synth_1/top.dcp for incremental synthesis
+INFO: [Vivado 12-7989] Please ensure there are no constraint changes
+Command: synth_design -top top -part xc7a35tcpg236-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 9992
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:16 . Memory (MB): peak = 1256.453 ; gain = 412.234
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'top' [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/top.vhd:21]
+INFO: [Synth 8-3491] module 'clk_wiz_50Mhz' declared at 'c:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/ip/clk_wiz_50Mhz/clk_wiz_50Mhz.v:68' bound to instance 'u_clk_wiz' of component 'clk_wiz_50Mhz' [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/top.vhd:65]
+INFO: [Synth 8-6157] synthesizing module 'clk_wiz_50Mhz' [c:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/ip/clk_wiz_50Mhz/clk_wiz_50Mhz.v:68]
+INFO: [Synth 8-6157] synthesizing module 'clk_wiz_50Mhz_clk_wiz' [c:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/ip/clk_wiz_50Mhz/clk_wiz_50Mhz_clk_wiz.v:68]
+INFO: [Synth 8-6157] synthesizing module 'IBUF' [C:/Xilinx/Vivado/2023.1/scripts/rt/data/unisim_comp.v:71768]
+INFO: [Synth 8-6155] done synthesizing module 'IBUF' (0#1) [C:/Xilinx/Vivado/2023.1/scripts/rt/data/unisim_comp.v:71768]
+INFO: [Synth 8-6157] synthesizing module 'MMCME2_ADV' [C:/Xilinx/Vivado/2023.1/scripts/rt/data/unisim_comp.v:80311]
+	Parameter BANDWIDTH bound to: OPTIMIZED - type: string 
+	Parameter CLKFBOUT_MULT_F bound to: 10.000000 - type: double 
+	Parameter CLKFBOUT_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKFBOUT_USE_FINE_PS bound to: FALSE - type: string 
+	Parameter CLKIN1_PERIOD bound to: 10.000000 - type: double 
+	Parameter CLKOUT0_DIVIDE_F bound to: 20.000000 - type: double 
+	Parameter CLKOUT0_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT0_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT0_USE_FINE_PS bound to: FALSE - type: string 
+	Parameter CLKOUT4_CASCADE bound to: FALSE - type: string 
+	Parameter COMPENSATION bound to: ZHOLD - type: string 
+	Parameter DIVCLK_DIVIDE bound to: 1 - type: integer 
+	Parameter STARTUP_WAIT bound to: FALSE - type: string 
+INFO: [Synth 8-6155] done synthesizing module 'MMCME2_ADV' (0#1) [C:/Xilinx/Vivado/2023.1/scripts/rt/data/unisim_comp.v:80311]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [C:/Xilinx/Vivado/2023.1/scripts/rt/data/unisim_comp.v:1519]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (0#1) [C:/Xilinx/Vivado/2023.1/scripts/rt/data/unisim_comp.v:1519]
+INFO: [Synth 8-6155] done synthesizing module 'clk_wiz_50Mhz_clk_wiz' (0#1) [c:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/ip/clk_wiz_50Mhz/clk_wiz_50Mhz_clk_wiz.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'clk_wiz_50Mhz' (0#1) [c:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/ip/clk_wiz_50Mhz/clk_wiz_50Mhz.v:68]
+INFO: [Synth 8-638] synthesizing module 'uart_rx' [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Downloads/uart_rx.vhd:24]
+	Parameter CLKS_PER_BIT bound to: 5208 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'uart_rx' (0#1) [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Downloads/uart_rx.vhd:24]
+INFO: [Synth 8-638] synthesizing module 'frame_rx' [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Downloads/frame_rx.vhd:24]
+INFO: [Synth 8-256] done synthesizing module 'frame_rx' (0#1) [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Downloads/frame_rx.vhd:24]
+INFO: [Synth 8-638] synthesizing module 'rete' [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/rete.vhd:41]
+INFO: [Synth 8-638] synthesizing module 'mac' [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/mac.vhd:30]
+INFO: [Synth 8-256] done synthesizing module 'mac' (0#1) [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/mac.vhd:30]
+INFO: [Synth 8-638] synthesizing module 'relu_sat' [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/relu_sat.vhd:24]
+INFO: [Synth 8-256] done synthesizing module 'relu_sat' (0#1) [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/relu_sat.vhd:24]
+INFO: [Synth 8-638] synthesizing module 'argmax' [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/argmax.vhd:31]
+INFO: [Synth 8-256] done synthesizing module 'argmax' (0#1) [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/argmax.vhd:31]
+INFO: [Synth 8-256] done synthesizing module 'rete' (0#1) [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/rete.vhd:41]
+INFO: [Synth 8-256] done synthesizing module 'top' (0#1) [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/imports/Desktop/top.vhd:21]
+WARNING: [Synth 8-3917] design top has port led[14] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[13] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[12] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[11] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[10] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[9] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[8] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[7] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[6] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[5] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[4] driven by constant 0
+WARNING: [Synth 8-3917] design top has port dp driven by constant 1
+WARNING: [Synth 8-3917] design top has port an[3] driven by constant 1
+WARNING: [Synth 8-3917] design top has port an[2] driven by constant 1
+WARNING: [Synth 8-3917] design top has port an[1] driven by constant 1
+WARNING: [Synth 8-3917] design top has port an[0] driven by constant 0
+WARNING: [Synth 8-7129] Port acc[5] in module relu_sat is either unconnected or has no load
+WARNING: [Synth 8-7129] Port acc[4] in module relu_sat is either unconnected or has no load
+WARNING: [Synth 8-7129] Port acc[3] in module relu_sat is either unconnected or has no load
+WARNING: [Synth 8-7129] Port acc[2] in module relu_sat is either unconnected or has no load
+WARNING: [Synth 8-7129] Port acc[1] in module relu_sat is either unconnected or has no load
+WARNING: [Synth 8-7129] Port acc[0] in module relu_sat is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:10 ; elapsed = 00:00:21 . Memory (MB): peak = 1354.941 ; gain = 510.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:10 ; elapsed = 00:00:21 . Memory (MB): peak = 1354.941 ; gain = 510.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:21 . Memory (MB): peak = 1354.941 ; gain = 510.723
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.048 . Memory (MB): peak = 1354.941 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/ip/clk_wiz_50Mhz/clk_wiz_50Mhz_board.xdc] for cell 'u_clk_wiz/inst'
+Finished Parsing XDC File [c:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/ip/clk_wiz_50Mhz/clk_wiz_50Mhz_board.xdc] for cell 'u_clk_wiz/inst'
+Parsing XDC File [c:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/ip/clk_wiz_50Mhz/clk_wiz_50Mhz.xdc] for cell 'u_clk_wiz/inst'
+Finished Parsing XDC File [c:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/ip/clk_wiz_50Mhz/clk_wiz_50Mhz.xdc] for cell 'u_clk_wiz/inst'
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [c:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/sources_1/ip/clk_wiz_50Mhz/clk_wiz_50Mhz.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Timing 38-2] Deriving generated clocks
+Parsing XDC File [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/constrs_1/imports/vhdl/top.xdc]
+Finished Parsing XDC File [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/constrs_1/imports/vhdl/top.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.srcs/constrs_1/imports/vhdl/top.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Parsing XDC File [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.runs/synth_1/dont_touch.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.runs/synth_1/dont_touch.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1401.836 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.019 . Memory (MB): peak = 1401.836 ; gain = 0.000
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:24 ; elapsed = 00:00:38 . Memory (MB): peak = 1401.836 ; gain = 557.617
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:24 ; elapsed = 00:00:38 . Memory (MB): peak = 1401.836 ; gain = 557.617
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for u_clk_wiz/inst. (constraint file  C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.runs/synth_1/dont_touch.xdc, line 10).
+Applied set_property KEEP_HIERARCHY = SOFT for u_clk_wiz. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:24 ; elapsed = 00:00:38 . Memory (MB): peak = 1401.836 ; gain = 557.617
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'uart_rx'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'frame_rx'
+INFO: [Synth 8-802] inferred FSM for state register 'stato_reg' in module 'rete'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+               wait_idle |                              000 |                              100
+                    idle |                              001 |                              000
+               start_bit |                              010 |                              001
+               data_bits |                              011 |                              010
+                stop_bit |                              100 |                              011
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'uart_rx'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+               wait_sync |                               00 |                               00
+             read_pixels |                               01 |                               01
+                wait_ack |                               10 |                               10
+               wait_done |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'frame_rx'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                s_riposo |                              001 |                              000
+               s_carica1 |                              101 |                              001
+               s_strato1 |                              100 |                              010
+               s_carica2 |                              011 |                              011
+               s_strato2 |                              010 |                              100
+                 s_fatto |                              000 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'stato_reg' using encoding 'sequential' in module 'rete'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:26 ; elapsed = 00:00:40 . Memory (MB): peak = 1401.836 ; gain = 557.617
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   13 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 2     
+	   2 Input    3 Bit       Adders := 1     
++---Registers : 
+	              256 Bit    Registers := 1     
+	               18 Bit    Registers := 16    
+	               13 Bit    Registers := 1     
+	                8 Bit    Registers := 18    
+	                6 Bit    Registers := 3     
+	                4 Bit    Registers := 1     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 8     
++---Muxes : 
+	   2 Input  256 Bit        Muxes := 4     
+	   4 Input  256 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 4     
+	   2 Input   18 Bit        Muxes := 29    
+	   2 Input   13 Bit        Muxes := 2     
+	   5 Input   13 Bit        Muxes := 1     
+	   2 Input   10 Bit        Muxes := 1     
+	   2 Input    9 Bit        Muxes := 2     
+	   5 Input    8 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 43    
+	   2 Input    7 Bit        Muxes := 1     
+	  12 Input    7 Bit        Muxes := 1     
+	   2 Input    6 Bit        Muxes := 1     
+	   4 Input    6 Bit        Muxes := 1     
+	   6 Input    6 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 2     
+	   5 Input    3 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 3     
+	   6 Input    3 Bit        Muxes := 1     
+	   4 Input    2 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 4     
+	   2 Input    1 Bit        Muxes := 30    
+	   5 Input    1 Bit        Muxes := 5     
+	   4 Input    1 Bit        Muxes := 3     
+	   6 Input    1 Bit        Muxes := 4     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-3917] design top has port led[14] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[13] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[12] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[11] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[10] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[9] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[8] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[7] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[6] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[5] driven by constant 0
+WARNING: [Synth 8-3917] design top has port led[4] driven by constant 0
+WARNING: [Synth 8-3917] design top has port dp driven by constant 1
+WARNING: [Synth 8-3917] design top has port an[3] driven by constant 1
+WARNING: [Synth 8-3917] design top has port an[2] driven by constant 1
+WARNING: [Synth 8-3917] design top has port an[1] driven by constant 1
+WARNING: [Synth 8-3917] design top has port an[0] driven by constant 0
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:51 ; elapsed = 00:01:08 . Memory (MB): peak = 1401.836 ; gain = 557.617
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++------------+------------+---------------+----------------+
+|Module Name | RTL Object | Depth x Width | Implemented As | 
++------------+------------+---------------+----------------+
+|rete        | W1[0]      | 64x122        | LUT            | 
+|rete        | W1[0]      | 64x122        | LUT            | 
++------------+------------+---------------+----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:02 ; elapsed = 00:01:20 . Memory (MB): peak = 1401.836 ; gain = 557.617
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:22 ; elapsed = 00:01:42 . Memory (MB): peak = 1547.309 ; gain = 703.090
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:25 ; elapsed = 00:01:46 . Memory (MB): peak = 1547.309 ; gain = 703.090
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:34 ; elapsed = 00:01:55 . Memory (MB): peak = 1547.309 ; gain = 703.090
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:35 ; elapsed = 00:01:55 . Memory (MB): peak = 1547.309 ; gain = 703.090
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:35 ; elapsed = 00:01:56 . Memory (MB): peak = 1547.309 ; gain = 703.090
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:35 ; elapsed = 00:01:56 . Memory (MB): peak = 1547.309 ; gain = 703.090
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:35 ; elapsed = 00:01:56 . Memory (MB): peak = 1547.309 ; gain = 703.090
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:35 ; elapsed = 00:01:56 . Memory (MB): peak = 1547.309 ; gain = 703.090
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |BUFG       |     2|
+|2     |CARRY4     |   315|
+|3     |LUT2       |   557|
+|4     |LUT3       |   325|
+|5     |LUT4       |   842|
+|6     |LUT5       |   446|
+|7     |LUT6       |   968|
+|8     |MMCME2_ADV |     1|
+|9     |MUXF7      |    44|
+|10    |MUXF8      |     4|
+|11    |FDRE       |   746|
+|12    |FDSE       |     1|
+|13    |IBUF       |     3|
+|14    |OBUF       |    28|
++------+-----------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:35 ; elapsed = 00:01:56 . Memory (MB): peak = 1547.309 ; gain = 703.090
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 17 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:21 ; elapsed = 00:01:51 . Memory (MB): peak = 1547.309 ; gain = 656.195
+Synthesis Optimization Complete : Time (s): cpu = 00:01:35 ; elapsed = 00:01:56 . Memory (MB): peak = 1547.309 ; gain = 703.090
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.042 . Memory (MB): peak = 1547.309 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 364 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1547.309 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: ca0112a3
+INFO: [Common 17-83] Releasing license: Synthesis
+57 Infos, 39 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:43 ; elapsed = 00:02:19 . Memory (MB): peak = 1547.309 ; gain = 1085.277
+INFO: [Common 17-1381] The checkpoint 'C:/Users/salte/Desktop/art-lab/Lab_embedded/proj_temp_1/proj_temp_1.runs/synth_1/top.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file top_utilization_synth.rpt -pb top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 11 12:05:06 2026...
