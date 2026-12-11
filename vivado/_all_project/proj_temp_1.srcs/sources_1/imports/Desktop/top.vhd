@@ -54,7 +54,8 @@ architecture rtl of top is
   -- uscite della rete
   signal cifra  : unsigned(3 downto 0);
   signal fine   : std_logic;
-  signal mostra : std_logic := '0';             -- '1' dopo la prima immagine
+  signal mostra : std_logic := '0';             -- '0' all'avvio, '1' dopo la prima immagine
+  signal seg_cifra : std_logic_vector(6 downto 0);
 
 begin
 
@@ -134,21 +135,39 @@ begin
   ---------------------------------------------------------------------------
   -- Uscite: display a 7 segmenti e LED (invariato)
   ---------------------------------------------------------------------------
-  with to_integer(cifra) select
-    seg <= "1000000" when 0,
-           "1111001" when 1,
-           "0100100" when 2,
-           "0110000" when 3,
-           "0011001" when 4,
-           "0010010" when 5,
-           "0000010" when 6,
-           "1111000" when 7,
-           "0000000" when 8,
-           "0010000" when 9,
-           "1111111" when others;
+--  with to_integer(cifra) select
+--    seg <= "1000000" when 0,
+--           "1111001" when 1,
+--           "0100100" when 2,
+--           "0110000" when 3,
+--           "0011001" when 4,
+--           "0010010" when 5,
+--           "0000010" when 6,
+--           "1111000" when 7,
+--           "0000000" when 8,
+--           "0010000" when 9,
+--           "1111111" when others;
 
-  an <= "1110" when mostra = '1' else "1111";
+--  an <= "1110" when mostra = '1' else "1111";
+--  dp <= '1';
+  
+  with to_integer(cifra) select
+  seg_cifra <= "1000000" when 0,
+               "1111001" when 1,
+               "0100100" when 2,
+               "0110000" when 3,
+               "0011001" when 4,
+               "0010010" when 5,
+               "0000010" when 6,
+               "1111000" when 7,
+               "0000000" when 8,
+               "0010000" when 9,
+               "1111111" when others;
+
+  seg <= seg_cifra when mostra = '1' else "0111111";
+  an <= "1110";
   dp <= '1';
+  
 
   led(3 downto 0)  <= std_logic_vector(cifra);
   led(14 downto 4) <= (others => '0');

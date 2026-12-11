@@ -1,6 +1,13 @@
 library ieee;
 use ieee.std_logic_1164.all;
 
+-- ------------------------------------------------------------------------
+-- File che legge i byte in arrivo da uart_rx.vhd e ricostruisce l'imamgine
+-- 1. aspetta il primo byte ricevuto ;
+-- 2. salva i 64 pixel dell'immagine in ordine;
+-- 3. segnalazione della fine della trasmissione, dopo l'ultimo pixel.
+-- ------------------------------------------------------------------------
+
 entity frame_rx is
   port (
     clk       : in  std_logic;
