@@ -1,10 +1,9 @@
-"""Verifica del calcolo della rete e passaggio ai numeri interi (passi 6-9).
+"""Verifica del calcolo della rete e passaggio ai numeri interi.
 
-Nel passo 6 ricostruiamo il calcolo con numpy e lo confrontiamo con
-predict() di scikit-learn. Nel passo 7 quantizziamo pesi e uscite:
-predici_intero() in modello.py è il riferimento per il VHDL. Nel passo 8
-proviamo meno bit per pesi e uscite nascoste, su 5 reti diverse. Nel passo 9
-calcoliamo quanti bit servono agli accumulatori nel caso peggiore.
+Ricostruiamo il calcolo con numpy e lo confrontiamo con predict() di scikit-learn. Quantizziamo pesi e uscite:
+predici_intero() in modello.py è il riferimento per il VHDL.
+Poi proviamo meno bit per pesi e uscite nascoste, su 5 reti diverse e calcoliamo quanti bit servono agli
+accumulatori nel caso peggiore.
 """
 import matplotlib.pyplot as plt
 import numpy as np
@@ -18,7 +17,7 @@ np.set_printoptions(precision=2, suppress=True, linewidth=120)
 X_train, X_test, y_train, y_test = carica_dati()
 rete = addestra_rete(X_train, y_train)          # rete 64-16-10, seme 0
 
-# 1. Pesi della rete
+# Pesi della rete
 # scikit-learn li tiene in coefs_ e intercepts_, uno per ogni strato.
 # W1 e b1 sono del primo strato; W2 e b2 del secondo.
 W1, W2 = rete.coefs_
@@ -31,7 +30,7 @@ for nome, m in [("W1", W1), ("b1", b1), ("W2", W2), ("b2", b2)]:
 print("(questi intervalli serviranno per scegliere la scala della quantizzazione)")
 
 
-# 2. Calcolo della rete con numpy
+# Calcolo della rete con numpy
 def calcola_rete(X, W1, b1, W2, b2):
     """
     Calcola la rete per le immagini di X (una per riga).
@@ -56,7 +55,7 @@ print(f"accuratezza del nostro calcolo: {np.mean(cifre_nostre == y_test) * 100:.
 assert uguali == len(X_test), "il calcolo a mano non coincide con predict()"
 
 
-# 3. Un'immagine di test, vista strato per strato
+# Immagine di test, vista strato per strato
 k = 0                                            # prima immagine
 x = X_test[k]
 print(f"\n=== 3. L'immagine di test n. {k} (cifra vera: {y_test[k]}) ===")
@@ -74,10 +73,10 @@ for cifra, punteggio in enumerate(z2[k]):
 print(f"cifra prevista: {cifre_nostre[k]}")
 
 
-# 4. Spostare la divisione per 16 nei pesi
+# Esegue la divisione per 16 nei pesi
 # (x / 16) @ W1 equivale a x @ (W1 / 16). Così possiamo usare i pixel interi
 # direttamente, senza fare la divisione sulla scheda. Dividere per 16 = 2^4
-# significa solo spostare la virgola di 4 posizioni.
+# significa spostare la virgola di 4 posizioni.
 W1_per_pixel_interi = W1 / SCALA_INGRESSO
 cifre_assorbite, _, z2_assorbiti = calcola_rete(X_test, W1_per_pixel_interi, b1, W2, b2)
 
@@ -87,7 +86,7 @@ print(f"differenza massima tra i punteggi: {np.abs(z2_assorbiti - z2).max():.1e}
       f"(solo arrotondamenti del computer)")
 
 
-# Passo 7: quantizzazione
+# Quantizzazione
 # Ogni peso viene scalato e arrotondato a un intero a 8 bit. Tra i due strati
 # si applicano ReLU, shift e saturazione:
 #   acc1 = pixel · W1 + b1                      (interi, ~17 bit)
@@ -121,7 +120,7 @@ for shift, acc, sature in prove:
 print(f"(shift piccolo: valori grandi, molte uscite sature a {2 ** BIT_H - 1}; "
       f"shift grande: valori piccoli, si perde precisione)")
 
-# 7c. Confronto tra rete float e rete intera sul test
+# Confronto tra rete float e rete intera sul test
 cifre_int, h_int, acc1_int, acc2_int = predici_intero(q, X_test)
 acc_float = np.mean(cifre_nostre == y_test) * 100
 acc_int = np.mean(cifre_int == y_test) * 100
@@ -136,13 +135,13 @@ print(f"uscite nascoste sature (= {2 ** BIT_H - 1}) sul test: {np.mean(h_int == 
 print(f"acc1 osservati: da {acc1_int.min()} a {acc1_int.max()}   "
       f"acc2 osservati: da {acc2_int.min()} a {acc2_int.max()}")
 
-# Confronto con la scala libera (la scelta precedente)
+# Confronto con la scala libera 
 q_libera, _ = quantizza_rete(rete, X_train, y_train, potenza_di_2=False)
 cifre_libera = predici_intero(q_libera, X_test)[0]
 print(f"con scala libera (scala1 = {q_libera.scala1:.1f}, scala2 = {q_libera.scala2:.1f}, "
       f"shift {q_libera.shift}): {np.mean(cifre_libera == y_test) * 100:.2f} %")
 
-# 7d. La stessa immagine del passo 6, calcolata con interi
+# Stessa immagine calcolata con interi
 print(f"\n=== 7d. L'immagine di test n. {k}, con soli interi (cifra vera: {y_test[k]}) ===")
 print("acc1 (strato 1, prima della ReLU):", acc1_int[k])
 print(f"h    (dopo ReLU, >> {q.shift}, saturazione):", h_int[k])
@@ -156,10 +155,10 @@ for cifra, punteggio in enumerate(acc2_int[k]):
 print(f"cifra prevista dalla rete a interi: {cifre_int[k]}")
 
 
-# Passo 8: quanti bit servono davvero?
+
 # Ripetiamo la quantizzazione con meno bit per i pesi e per le uscite nascoste h.
 # Per ogni combinazione lo shift viene scelto di nuovo sui dati di addestramento.
-# Usiamo 5 reti (semi 0-4) per non trarre conclusioni da una sola rete fortunata.
+# Usiamo 5 reti (semi 0-4) per non trarre conclusioni da una sola rete (evitiamo il caso di una sola rete fortunata).
 BIT_DA_PROVARE = [8, 6, 5, 4, 3, 2]      # con 2 bit i pesi valgono solo -1, 0, 1
 SEMI = [0, 1, 2, 3, 4]
 N_PESI = q.W1.size + q.W2.size           # 64x16 + 16x10 = 1184
@@ -183,7 +182,7 @@ print(f"=== 8. Quanti bit servono? (test, media su {len(SEMI)} reti) ===")
 print(f"rete in virgola mobile: media {acc_float_semi.mean():.2f} %  "
       f"(per seme: {'  '.join(f'{a:.2f}' for a in acc_float_semi)})")
 
-# 8a. Un parametro alla volta, l'altro resta a 8 bit
+# Passa un parametro alla volta, l'altro resta a 8 bit
 i8 = BIT_DA_PROVARE.index(8)
 print("\n8a. Bit dei pesi (h a 8 bit)            |  Bit di h (pesi a 8 bit)")
 print(" bit | media    min    max  | ROM pesi  |  media    min    max")
@@ -192,7 +191,7 @@ for k, bit in enumerate(BIT_DA_PROVARE):
     print(f"  {bit}  | {p.mean():6.2f} {p.min():6.2f} {p.max():6.2f} | {N_PESI * bit / 8:5.0f} B  | "
           f"{h_.mean():6.2f} {h_.min():6.2f} {h_.max():6.2f}")
 
-# 8b. Tutte le combinazioni
+
 print("\n8b. Accuratezza media (righe: bit dei pesi, colonne: bit di h)")
 print("pesi\\h " + "".join(f"{b:>8d}" for b in BIT_DA_PROVARE))
 for i, bit_pesi in enumerate(BIT_DA_PROVARE):
@@ -200,7 +199,7 @@ for i, bit_pesi in enumerate(BIT_DA_PROVARE):
 print(f"(una differenza sotto ~1 punto è rumore: 1 immagine su {len(y_test)} vale "
       f"{100 / len(y_test):.2f} punti)")
 
-# Grafico: le due curve di 8a
+# Grafico
 plt.figure(figsize=(7, 4))
 for etichetta, dati in [("bit dei pesi (h a 8 bit)", griglia[:, i8]),
                         ("bit di h (pesi a 8 bit)", griglia[i8, :])]:
@@ -218,12 +217,11 @@ plt.tight_layout()
 salva_e_mostra_grafici("quantizza")
 
 
-# Passo 9: quanti bit servono agli accumulatori?
+
 # Un accumulatore troppo stretto non dà errori in hardware: il valore "gira"
 # (overflow) e il risultato è sbagliato senza che nessuno se ne accorga.
 # Per questo lo dimensioniamo sul caso peggiore possibile, non solo su quelli
-# osservati. Nella versione parallela i MAC 0..9 vengono riusati per lo
-# strato 2, quindi lo stesso accumulatore deve bastare per acc1 e per acc2.
+# osservati. I MAC 0..9 vengono riusati per lo strato 2, quindi lo stesso accumulatore deve bastare per acc1 e per acc2.
 print("\n" + "=" * 75)
 print("=== 9a. Bit necessari (con segno, complemento a 2) ===")
 peggiori = casi_peggiori(q)
@@ -240,13 +238,13 @@ for nome, (lo, hi) in peggiori.items():
     print(riga)
 BIT_ACC = max(bit_con_segno(*peggiori["acc1"]), bit_con_segno(*peggiori["acc2"]))
 print(f"accumulatore condiviso tra i due strati: {BIT_ACC} bit")
-# Limite valido per qualsiasi peso a 8 bit (se si riaddestra la rete):
+# Limite valido per qualsiasi peso a 8 bit (in caso di riaddestramento della rete):
 lim1 = 64 * 127 * PIXEL_MAX + int(np.abs(q.b1).max())
 lim2 = 16 * 127 * (2 ** BIT_H - 1) + int(np.abs(q.b2).max())
 print(f"(limite per pesi qualsiasi a {BIT_PESI} bit: acc1 {bit_con_segno(-lim1, lim1)} bit, "
       f"acc2 {bit_con_segno(-lim2, lim2)} bit)")
 
-# 9b. Prova pratica: cosa succede se l'accumulatore ha meno bit?
+# Prova pratica di un accumulatore con meno bit
 print("\n=== 9b. Accumulatore troppo stretto: accuratezza sul test ===")
 print(" bit acc | accuratezza | immagini con overflow")
 for bit in range(BIT_ACC - 6, BIT_ACC + 1):

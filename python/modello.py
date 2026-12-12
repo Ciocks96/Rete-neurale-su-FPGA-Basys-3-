@@ -1,4 +1,4 @@
-"""Funzioni e costanti condivise dagli script del progetto.
+"""Modello del progetto.
 
 Include il caricamento dei dati, l'addestramento e la quantizzazione. Il VHDL
 verrà confrontato con predici_intero(), che definisce il calcolo a interi.
@@ -16,7 +16,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPClassifier
 from sklearn.utils import Bunch
 
-# Costanti condivise dagli script
+# Costanti 
 PIXEL_MAX = 15          # pixel a 4 bit; il valore 16 viene saturato a 15
 SCALA_INGRESSO = 16     # in addestramento i pixel si dividono per 16 (= shift di 4 bit)
 SEME = 0                # mantiene fissa la divisione tra addestramento e test
@@ -27,7 +27,7 @@ BIT_PESI = 8            # pesi con segno: da -127 a 127
 BIT_H = 8               # uscite nascoste senza segno: da 0 a 255
 
 CARTELLA_GRAFICI = Path(__file__).resolve().parent / "grafici"
-MOSTRA_GRAFICI = True   # False per salvare i grafici senza aprire finestre
+MOSTRA_GRAFICI = True   
 
 
 # Grafici
@@ -52,7 +52,7 @@ def salva_e_mostra_grafici(nome: str) -> None:
         plt.show()
 
 
-# Passo 2: caricamento e divisione dei dati
+# Caricamento e divisione dei dati
 def carica_dati(pixel_max: int | None = PIXEL_MAX
                 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """
@@ -81,7 +81,7 @@ def carica_dati(pixel_max: int | None = PIXEL_MAX
     return np.asarray(X_train), np.asarray(X_test), np.asarray(y_train), np.asarray(y_test)
 
 
-# Passi 4-5: rete in virgola mobile
+# Rete in virgola mobile
 def addestra_rete(X: np.ndarray, y: np.ndarray, n_nascosti: int = N_NASCOSTI,
                   seme: int = SEME_RETE) -> MLPClassifier:
     """
@@ -94,14 +94,14 @@ def addestra_rete(X: np.ndarray, y: np.ndarray, n_nascosti: int = N_NASCOSTI,
     rete = MLPClassifier(hidden_layer_sizes=(n_nascosti,),   # un solo strato nascosto
                          activation="relu",
                          max_iter=3000,                      # massimo numero di iterazioni
-                         random_state=seme)                  # inizializzazione ripetibile
+                         random_state=seme)                  
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", ConvergenceWarning)
         rete.fit(X / SCALA_INGRESSO, y)
     return rete
 
 
-# Passo 7: quantizzazione e modello a interi
+# Quantizzazione e modello a interi
 @dataclass
 class ReteIntera:
     """Pesi, bias e parametri della rete quantizzata."""
@@ -113,8 +113,7 @@ class ReteIntera:
     bit_h: int          # bit delle uscite nascoste (saturazione a 2^bit_h - 1)
     scala1: float       # peso intero strato 1 = round(peso reale / 16 x scala1)
     scala2: float       # peso intero strato 2 = round(peso reale x scala2)
-    # Con scale a potenza di 2, scala = 2^n: n è il numero di bit frazionari
-    # (virgola fissa). Esempio: scala2 = 2^6 -> pesi in formato Q2.6.
+    # Con scale a potenza di 2, scala = 2^n: n è il numero di bit frazionari (virgola fissa)
 
 
 def quantizza_simmetrico(W: np.ndarray, bit: int, potenza_di_2: bool = True
@@ -122,8 +121,7 @@ def quantizza_simmetrico(W: np.ndarray, bit: int, potenza_di_2: bool = True
     """Quantizza W usando lo stesso intervallo positivo e negativo; lo zero resta zero.
 
     Scala libera: il valore massimo in modulo diventa 2^(bit-1) - 1 (127 con 8 bit).
-    Potenza di 2 (virgola fissa, come nel progetto di riferimento): si usa la
-    potenza di 2 più grande che non supera la scala libera, quindi il massimo
+    Potenza di 2 (virgola fissa): si usa la potenza di 2 più grande che non supera la scala libera, quindi il massimo
     finisce tra 64 e 127.
     """
     massimo = 2 ** (bit - 1) - 1
@@ -192,7 +190,7 @@ def quantizza_rete(rete: MLPClassifier, X_cal: np.ndarray, y_cal: np.ndarray,
     return ReteIntera(W1q, b1q, W2q, b2q, shift, bit_h, scala1, scala2), prove
 
 
-# Passo 9: quanti bit servono agli accumulatori
+# Numero bit per gli accumulatori
 def bit_con_segno(minimo: int, massimo: int) -> int:
     """Numero di bit in complemento a 2 per rappresentare tutti i valori tra minimo e massimo.
 
@@ -209,7 +207,7 @@ def casi_peggiori(q: ReteIntera) -> dict[str, tuple[int, int]]:
 
     Per ogni neurone, il massimo si ottiene con gli ingressi al massimo dove il
     peso è positivo e a zero dove è negativo; il minimo nel caso opposto.
-    Le somme parziali dell'accumulatore stanno sempre dentro questo intervallo,
+    Le somme parziali dell'accumulatore sono sempre interni a questo intervallo,
     perché sono il bias più una parte dei prodotti.
     """
     h_max = 2 ** q.bit_h - 1
@@ -238,7 +236,7 @@ def tronca_a_bit(a: np.ndarray, bit: int) -> np.ndarray:
     return (a + meta) % (2 * meta) - meta
 
 
-# Autocontrollo, eseguito solo lanciando questo file
+# Controllo automatico, eseguito solo lanciando questo file
 if __name__ == "__main__":
     X_train, X_test, y_train, y_test = carica_dati()
 

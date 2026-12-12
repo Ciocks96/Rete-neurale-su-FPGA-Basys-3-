@@ -1,4 +1,4 @@
-"""Esporta la rete a interi per il VHDL (passo 10).
+"""Esporta la rete a interi per il VHDL 
 
 Genera nella cartella vhdl/ del progetto:
   - rete_pkg.vhd     costanti, pesi e bias della rete. I pesi sono organizzati
@@ -6,8 +6,7 @@ Genera nella cartella vhdl/ del progetto:
                      tutti i pesi di una riga nello stesso ciclo.
   - vettori_test.txt immagini di test con i risultati attesi, per il testbench.
 
-Alla fine rilegge i file generati e controlla che contengano gli stessi
-numeri della rete in Python.
+Alla fine rilegge i file generati e controlla che contengano gli stessi numeri della rete in Python.
 """
 from pathlib import Path
 
@@ -31,9 +30,9 @@ BIT_ACC = max(bit_con_segno(*peggiori["acc1"]), bit_con_segno(*peggiori["acc2"])
 assert PIXEL_MAX < 2 ** BIT_PIXEL
 
 
-# 1. Impacchettare una riga di pesi in un vettore di bit
+# Impacchetta una riga di pesi in un vettore di bit
 # Il peso della colonna j occupa i bit 8j+7 .. 8j (colonna 0 nei bit più bassi).
-# I numeri negativi sono scritti in complemento a 2: -5 a 8 bit è 0xFB.
+# I numeri negativi sono scritti in complemento a 2.
 def riga_esadecimale(pesi: np.ndarray, bit: int) -> str:
     """Restituisce la riga come stringa esadecimale; la colonna 0 è a destra."""
     valore = 0
@@ -77,7 +76,7 @@ def tabella_bias(nome: str, b: np.ndarray, n: str) -> list[str]:
 def scrivi_package(q: ReteIntera, file: Path) -> None:
     testo = [
         "-- File generato da python/esporta.py: non modificarlo a mano.",
-        "-- Per cambiare la rete si modifica il Python e si rilancia esporta.py.",
+        "-- Per cambiare la rete modificare il Python e rilanciare esporta.py.",
         "--",
         "-- Calcolo (identico a predici_intero() in python/modello.py):",
         "--   acc1[j] = B1[j] + somma_k pixel[k] * W1[k][j]       k = 0..63, j = 0..15",
@@ -119,10 +118,9 @@ def scrivi_package(q: ReteIntera, file: Path) -> None:
     file.write_text("\n".join(testo))
 
 
-# 3. Vettori di test
-# Una riga per immagine, numeri decimali separati da spazi (facili da leggere
-# in VHDL con textio): 64 pixel, 16 h attesi, 10 punteggi attesi, cifra
-# prevista dalla rete a interi, cifra vera.
+# Vettori di test
+# Una riga per immagine, numeri decimali separati da spazi: 64 pixel, 16 h attesi, 10 punteggi attesi,
+#  cifra prevista dalla rete a interi, cifra vera.
 def scrivi_vettori(q: ReteIntera, X: np.ndarray, y: np.ndarray, file: Path) -> None:
     cifre, h, _, acc2 = predici_intero(q, X)
     with file.open("w") as f:
@@ -146,7 +144,7 @@ print(f"scritto: vhdl/{file_pkg.name}  ({len(file_pkg.read_text().splitlines())}
 print(f"scritto: vhdl/{file_vettori.name}  ({len(X_test)} immagini)")
 
 
-# 4. Controllo: rileggiamo i file e ricalcoliamo la rete da lì
+# Controllo: rilegge i file e ricalcola la rete 
 testo = file_pkg.read_text()
 righe_hex = [r.split('"')[1] for r in testo.splitlines() if r.strip().startswith('x"')]
 W1_letto = np.array([leggi_riga(r, N_HID, BIT_PESI) for r in righe_hex[:N_IN]])

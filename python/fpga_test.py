@@ -1,3 +1,5 @@
+"""Test per verificare il corretto funzionamento della trasmissione tra pc e FPGA e del display a 7 segmenti
+"""
 import sys
 import time
 import numpy as np

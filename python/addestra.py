@@ -1,14 +1,14 @@
-"""Addestra e valuta la rete 64 -> N_NASCOSTI -> 10, e confronta alcune configurazioni."""
+"""Addestra e valuta la rete -> N_NASCOSTI -> 10, e confronta le configurazioni possibili per trovare la migliore."""
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import ConfusionMatrixDisplay
 
-# La configurazione e la funzione di addestramento sono condivise con quantizza.py.
+
 from modello import N_NASCOSTI, SCALA_INGRESSO, addestra_rete, carica_dati, salva_e_mostra_grafici
 
 SEMI = [0, 1, 2, 3, 4]          # semi usati nei confronti
-NEURONI_DA_PROVARE = [4, 8, 16, 32, 64]   # dimensioni da provare (passo 5)
-F_CLOCK_MHZ = 100               # clock della Basys 3
+NEURONI_DA_PROVARE = [4, 8, 16, 32, 64]   # dimensioni possibili
+F_CLOCK_MHZ = 100             
 
 
 def cicli_di_clock(n_nascosti):
@@ -37,7 +37,7 @@ acc_train = rete.score(X_train / SCALA_INGRESSO, y_train)
 acc_test = rete.score(X_test / SCALA_INGRESSO, y_test)
 previste = rete.predict(X_test / SCALA_INGRESSO)
 
-# coefs_ contiene i pesi dei due strati.
+# rete.coefs_ contiene i pesi dei due strati.
 pesi = sum(w.size for w in rete.coefs_)
 bias = sum(b.size for b in rete.intercepts_)
 
@@ -50,7 +50,7 @@ print(f"pesi: 64x{N_NASCOSTI} + {N_NASCOSTI}x10 = {pesi} (+ {bias} bias)   "
 print("errori più frequenti (vera -> prevista):")
 errori_frequenti(y_test, previste)
 
-# Ripetiamo l'addestramento con semi diversi e confrontiamo i pixel saturati
+# Si ripete l'addestramento con semi diversi e si confrontano i pixel saturati
 # (0-15) con quelli originali (0-16).
 print(f"\n=== Variabilità con {len(SEMI)} semi, e verifica della saturazione ===")
 X16_train, X16_test, y16_train, y16_test = carica_dati(pixel_max=None)   # senza saturazione
@@ -73,8 +73,8 @@ diff = risultati["pixel 0-15 (saturati)"].mean() - risultati["pixel 0-16 (origin
 print(f"differenza media saturati - originali: {diff:+.2f} punti "
       f"(= {diff / 100 * len(y_test):+.1f} immagini su {len(y_test)})")
 
-# Passo 5: accuratezza e costo al variare dei neuroni nascosti
-print(f"\n=== Passo 5: quanti neuroni nascosti? ({len(SEMI)} semi per ognuno, pixel 0-15) ===")
+#  accuratezza e costo al variare dei neuroni nascosti
+print(f"\n=== quanti neuroni nascosti? ({len(SEMI)} semi per ognuno, pixel 0-15) ===")
 print(f"{'neuroni':>7} | {'media':>7} {'min':>6} {'max':>6} {'dev.std':>7} | "
       f"{'pesi':>6} {'ROM 8 bit':>10} | {'cicli':>6} {'tempo':>8}")
 confronto = []

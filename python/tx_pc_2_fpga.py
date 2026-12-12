@@ -1,3 +1,7 @@
+""" Passa una singola immagine della sezione dei test alla FPGA tramite uart e la visualizza sul display a 7 segmenti per 
+verificare che la rete sia stata caricata correttamente e che la predizione sia corretta.
+per cambiare l'immagine basta cambiare il numero di immagine (fino a 450).
+ """
 import csv
 from itertools import islice
 import serial

@@ -29,8 +29,8 @@ PIXEL_MAX = 15            # pixel a 4 bit
 # Seriale e rete di riferimento
 # =============================================================================
 
-BAUD_RATE = 9600          # uguale a CLKS_PER_BIT nel top (50 MHz / 9600 = 5208)
-BYTE_SINCRONISMO = 0x80   # inizio immagine (i pixel valgono al massimo 15)
+BAUD_RATE = 9600          # =CLKS_PER_BIT nel top (50 MHz / 9600 = 5208)
+BYTE_SINCRONISMO = 0x80   # inizio immagine (valore max 15)
 PAUSA_FRAME_S = 0.08      # 65 byte a 9600 baud richiedono circa 68 ms
 
 
@@ -57,16 +57,15 @@ FILE_RETE = Path(__file__).resolve().parent.parent / "vhdl" / "rete_pkg.vhd"
 
 
 def leggi_rete_pkg(percorso=FILE_RETE):
-    """Legge pesi, bias e shift da rete_pkg.vhd: è la rete che sta sulla scheda,
+    """Legge pesi, bias e shift da rete_pkg.vhd: la rete è già presente sulla scheda,
     quindi non serve riaddestrare niente all'avvio."""
-    testo = Path(percorso).read_text(encoding="latin-1")    # gli accenti non contano
+    testo = Path(percorso).read_text(encoding="latin-1")    
 
     def righe_hex(nome, n_colonne):
         blocco = re.search(rf"constant {nome} : {nome}_t := \((.*?)\);", testo, re.S).group(1)
         righe = []
         for esadecimale in re.findall(r'x"([0-9A-Fa-f]+)"', blocco):
             valore = int(esadecimale, 16)
-            # la colonna j occupa i bit 8j+7 .. 8j (colonna 0 a destra)
             byte = [(valore >> (8 * j)) & 0xFF for j in range(n_colonne)]
             righe.append([b - 256 if b > 127 else b for b in byte])   # complemento a 2
         return np.array(righe, dtype=np.int64)
@@ -81,7 +80,7 @@ def leggi_rete_pkg(percorso=FILE_RETE):
 
 
 def calcola_attesa_fpga(rete, griglia_8x8):
-    """La cifra calcolata come sulla scheda: stessi interi, stessa ReLU con
+    """Cifra calcolata come sulla scheda: stessi interi, stessa ReLU con
     shift e saturazione a 255, a parità vince l'indice più basso."""
     x = griglia_8x8.reshape(64).astype(np.int64)
     acc1 = x @ rete["W1"] + rete["B1"]
@@ -97,17 +96,17 @@ def calcola_attesa_fpga(rete, griglia_8x8):
 GRIGLIA = 32          # il dataset nasce da immagini 32x32 in bianco e nero
 BLOCCO = 4            # 32 / 4 = 8 blocchi per lato -> immagine 8x8
 INCHIOSTRO = 313      # pixel accesi in media su 1024 nelle cifre del dataset
-PASSO_MIN = 4         # punti del mouse più vicini di 4 pixel vengono saltati
+PASSO_MIN = 4         # i punti del mouse più vicini di 4 pixel vengono saltati
 
 
 def normalizza(tratti, raggio):
     """Centra il disegno nella griglia 32x32 riempiendo l'altezza e limitando
-    l'eccessiva larghezza (in load_digits le cifre sono slanciate)."""
+    l'eccessiva larghezza."""
     punti = np.vstack(tratti)
     minimo, massimo = punti.min(axis=0), punti.max(axis=0)
     estensione = np.maximum(massimo - minimo, 1e-9)
-    # Se la cifra è larga quasi quanto è alta (es. un 8 panciuto), la stringe
-    # leggermente in orizzontale per mantenere la "vita" centrale visibile in 8x8
+    # Se la cifra è larga quasi quanto è alta (es. un 8), la stringe
+    # leggermente in orizzontale per mantenerla visibile in 8x8
     rapporto = estensione[0] / estensione[1]
     fattore_x = min(1.0, 0.72 / rapporto) if rapporto > 0.72 else 1.0
 
@@ -125,13 +124,13 @@ def normalizza(tratti, raggio):
 def distanze(tratti):
     """Per ognuno dei 32x32 pixel, la distanza dal suo centro al tratto più vicino."""
     y, x = np.mgrid[0:GRIGLIA, 0:GRIGLIA] + 0.5
-    centri = np.stack([x.ravel(), y.ravel()], axis=1)                  # 1024 x 2
+    centri = np.stack([x.ravel(), y.ravel()], axis=1)               
     # tutti i segmenti di tutti i tratti (un clic isolato è un segmento lungo zero)
     a = np.vstack([t[:-1] if len(t) > 1 else t for t in tratti])
     b = np.vstack([t[1:] if len(t) > 1 else t for t in tratti])
     ab = b - a
     lung2 = np.maximum((ab ** 2).sum(axis=1), 1e-12)
-    # per ogni pixel e ogni segmento: il punto del segmento più vicino al pixel
+    # per ogni pixel e ogni segmento, è il punto del segmento più vicino al pixel
     s = np.clip(((centri[:, None, :] - a) * ab).sum(axis=2) / lung2, 0, 1)
     vicino = a + s[..., None] * ab
     d = np.sqrt(((centri[:, None, :] - vicino) ** 2).sum(axis=2)).min(axis=1)
@@ -139,9 +138,9 @@ def distanze(tratti):
 
 
 def griglia_32(tratti):
-    """Il disegno in bianco e nero su 32x32. Lo spessore della penna viene scelto
-    in modo che ci sia circa la stessa quantità di inchiostro delle cifre del
-    dataset (313 pixel accesi): così non conta quanto grande o grosso si disegna."""
+    """Disegno in bianco e nero su 32x32. Lo spessore della penna viene scelto
+    in modo che ci sia circa la stessa quantità di inchiostro rispetto alle cifre del
+    dataset (313 pixel accesi)"""
     basso, alto = 0.5, 6.0
     for _ in range(8):                                                # bisezione
         raggio = (basso + alto) / 2
@@ -161,7 +160,6 @@ def preprocessa_8x8(tratti):
     conteggi = griglia_32(tratti).reshape(8, BLOCCO, 8, BLOCCO).sum(axis=(1, 3)).astype(float)
     massimo = conteggi.max()
     if massimo > 0:
-        # Ripristina il contrasto pieno 0..15 anche quando il tratto è lungo (come nell'8)
         conteggi = np.rint(conteggi * (PIXEL_MAX / massimo))
     return np.clip(conteggi, 0, PIXEL_MAX).astype(np.uint8)
 
@@ -171,15 +169,14 @@ def preprocessa_8x8(tratti):
 # =============================================================================
 
 DIM_CANVAS = 280       # area di disegno 280x280
-RAGGIO_PENNELLO = 7   # spessore del tratto a schermo (solo estetico: lo
-                       # spessore vero lo sceglie griglia_32)
+RAGGIO_PENNELLO = 7   # spessore del tratto a schermo (solo estetico)
 DIM_ANTEPRIMA = 200    # riquadro 200x200 per i 64 pixel inviati
 
 
 class AppDisegnoFPGA:
     def __init__(self, root, ser, rete_q):
         self.root = root
-        self.ser = ser                 # None = senza scheda
+        self.ser = ser                 # None per fare senza scheda
         self.rete_q = rete_q
 
         self.root.title("Riconoscimento Cifre in Tempo Reale - Basys 3 FPGA")
@@ -197,7 +194,6 @@ class AppDisegnoFPGA:
         frame_principale = tk.Frame(self.root, padx=16, pady=16)
         frame_principale.pack()
 
-        # --- Colonna sinistra: area di disegno ---
         col_sx = tk.Frame(frame_principale)
         col_sx.grid(row=0, column=0, padx=(0, 20))
 
@@ -217,8 +213,8 @@ class AppDisegnoFPGA:
         self.canvas.bind("<ButtonPress-1>", self._inizio_tratto)
         self.canvas.bind("<B1-Motion>", self._disegna_tratto)
         self.canvas.bind("<ButtonRelease-1>", self._fine_tratto)
-        self.canvas.bind("<ButtonPress-3>", lambda e: self.pulisci())   # Windows/Linux
-        self.canvas.bind("<ButtonPress-2>", lambda e: self.pulisci())   # tasto destro su Mac
+        self.canvas.bind("<ButtonPress-3>", lambda e: self.pulisci())   
+        self.canvas.bind("<ButtonPress-2>", lambda e: self.pulisci()) 
 
         tk.Button(
             col_sx,
@@ -228,7 +224,7 @@ class AppDisegnoFPGA:
             pady=6,
         ).pack(fill="x", pady=(10, 0))
 
-        # --- Colonna destra: anteprima 8x8 inviata all'FPGA e risultato ---
+        
         col_dx = tk.Frame(frame_principale)
         col_dx.grid(row=0, column=1, sticky="n")
 
