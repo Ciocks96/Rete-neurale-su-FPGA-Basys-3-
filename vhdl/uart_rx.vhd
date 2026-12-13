@@ -5,7 +5,7 @@ use ieee.std_logic_1164.all;
 -- File che legge il segnale dalla USB (pin B18) ed esegue i seguenti tasks (ricevitore):
 -- 1. rileva lo start bit;
 -- 2. campiona gli 8 bit di dati;
--- 3. segnala al resto del circuito che è arrivato un byte generando un impulso di 1 ciclo (data_valid).
+-- 3. segnala al resto del circuito che � arrivato un byte generando un impulso di 1 ciclo (data_valid).
 -- -----------------------------------------------------------------------------------------------------
 
 entity uart_rx is
@@ -17,7 +17,7 @@ entity uart_rx is
     rst : in  std_logic;  -- reset sincrono, attivo alto
     rx : in  std_logic;  -- asincrono, '1' a riposo  
     data : out std_logic_vector(7 downto 0);  -- output stabile
-    data_valid : out std_logic  -- notifica frame_rx che data può essere letto
+    data_valid : out std_logic  -- notifica frame_rx che data pu� essere letto
   );
 end entity uart_rx;
 
@@ -35,7 +35,7 @@ architecture rtl of uart_rx is
 -- rx_meta e rx_sync sono FF che formano un sincronizzatore per segnali asincroni esterni, come rx
 
 begin
--- controllo che verifica la veridicità della condizione (per Simulation e Synthesis)
+-- controllo che verifica la veridicit� della condizione (per Simulation e Synthesis)
 -- condizione da controllare: (CLKS_PER_BIT / 2) - 1
   assert CLKS_PER_BIT >= 4 report "CLKS_PER_BIT must be at least 4"
     severity failure;
@@ -69,7 +69,7 @@ begin
             end if;
 
           when start_bit =>
-            if elapsed = CLKS_PER_BIT / 2 - 1 then  -- metà bit?
+            if elapsed = CLKS_PER_BIT / 2 - 1 then  -- met� bit?
               elapsed <= 0;  -- rst timer
               if rx_sync = '0' then  -- inizia la rx
                 bit_index <= 0;

@@ -1,12 +1,11 @@
--- File generato da python/esporta.py: non modificarlo a mano.
--- Per cambiare la rete si modifica il Python e si rilancia esporta.py.
+-- File generato da python/esporta.py
 --
--- Calcolo (identico a predici_intero() in python/modello.py):
+-- Calcolo:
 --   acc1[j] = B1[j] + somma_k pixel[k] * W1[k][j]       k = 0..63, j = 0..15
---   h[j]    = min(255, max(0, acc1[j]) >> SHIFT)
+--   h[j] = min(255, max(0, acc1[j]) >> SHIFT)
 --   acc2[c] = B2[c] + somma_j h[j] * W2[j][c]           c = 0..9
---   cifra   = indice del massimo di acc2 (a parità vince l'indice più basso)
--- Pixel in ordine riga per riga: il pixel (r, c) dell'immagine 8x8 è k = 8r + c.
+--   cifra = indice del massimo di acc2 (a paritï¿½, vince l'indice piï¿½ basso)
+-- Pixel in ordine riga per riga: il pixel (r, c) dell'immagine 8x8 ï¿½ k = 8r + c.
 -- Pesi in complemento a 2; nella riga k, la colonna j occupa i bit
 -- 8j+7 .. 8j (colonna 0 a destra nel valore esadecimale).
 
@@ -16,18 +15,19 @@ use ieee.std_logic_1164.all;
 package rete_pkg is
 
   -- Dimensioni
-  constant N_IN      : integer := 64;    -- pixel
-  constant N_HID     : integer := 16;    -- neuroni nascosti (= MAC in parallelo)
-  constant N_OUT     : integer := 10;    -- cifre
+  constant N_IN : integer := 64;    -- pixel in input
+  constant N_HID : integer := 16;    -- neuroni dell'hidden layer (= MAC in parallelo)
+  constant N_OUT : integer := 10;    -- cifre della predizione
 
   -- Bit
-  constant PIXEL_BIT : integer := 4;     -- senza segno, 0..15
-  constant PESO_BIT  : integer := 8;     -- con segno
-  constant H_BIT     : integer := 8;     -- senza segno, 0..255
-  constant ACC_BIT   : integer := 18;    -- con segno, caso peggiore (passo 9)
-  constant SHIFT     : integer := 6;     -- h = acc1 >> SHIFT
+  constant PIXEL_BIT : integer := 4;  -- bit unsigned per ogni pixel in input -> scala di grigi 0..15
+  constant PESO_BIT : integer := 8;  -- bit signed per peso quantizzato -> (-127...128)
+  constant H_BIT : integer := 8;  -- bit unsigned per le attivazioni h dopo la ReLU -> (0..255)
+  constant ACC_BIT : integer := 18;  -- bit signed per l'accumulatore dei MAC, caso peggiore (passo 9)
+  constant SHIFT : integer := 6;  -- h = acc1 >> SHIFT
 
-  -- Strato 1: riga k = i 16 pesi del pixel k
+  -- Caricamento valori dei pesi rappresentati in formato signed 8 bit -> 1 bit sign + 7 valore (0..127) -> (-127..128)
+  -- Strato 1: riga k = i 16 pesi del k-esimo pixel/neurone (lettura bit secondo criterio LSB first)
   type W1_t is array (0 to 63) of std_logic_vector(16 * PESO_BIT - 1 downto 0);
   constant W1 : W1_t := (
     x"00000000000000000000000000000000",  --  0:    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0
@@ -96,7 +96,7 @@ package rete_pkg is
     x"2E3834C505E1BAF1DE00ADE5C2D80B10"  -- 63:   16   11  -40  -62  -27  -83    0  -34  -15  -70  -31    5  -59   52   56   46
   );
 
-  -- Strato 2: riga j = i 10 pesi dell'uscita nascosta h[j]
+  -- Strato 2: riga j = i 10 pesi dell'uscita nascosta h[j] (lettura bit secondo criterio LSB first)
   type W2_t is array (0 to 15) of std_logic_vector(10 * PESO_BIT - 1 downto 0);
   constant W2 : W2_t := (
     x"F8EB18E6FCD52725EFDA",  --  0:  -38  -17   37   39  -43   -4  -26   24  -21   -8
@@ -117,7 +117,7 @@ package rete_pkg is
     x"E0DCF814F310E9D82E08"  -- 15:    8   46  -40  -23   16  -13   20   -8  -36  -32
   );
 
-  -- Bias, già alla scala degli accumulatori
+  -- Bias, giï¿½ alla scala degli accumulatori
   type B1_t is array (0 to N_HID - 1) of integer;
   constant B1 : B1_t := (600, 125, 372, 55, 281, 55, 135, -163, 491, 440, 129, -105, 213, 259, -252, 141);
   type B2_t is array (0 to N_OUT - 1) of integer;

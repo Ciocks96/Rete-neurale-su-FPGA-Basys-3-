@@ -1,11 +1,10 @@
--- Rete 64-16-10, versione parallela con 16 MAC (uno per neurone nascosto).
+-- Rete 64-16-10, versione parallela con 16 MAC (uno per neurone dell'hidden layer)
 --
 --   strato 1: i 16 MAC calcolano i 16 neuroni nascosti, un pixel per ciclo (64 cicli);
 --             le ReLU danno i 16 valori h, che vengono salvati nel registro h;
---   strato 2: i MAC 0..9 vengono riusati per le 10 cifre, un h per ciclo (16 cicli);
---   argmax:   la cifra con il punteggio più alto.
---
--- Come si usa:
+--   strato 2: i primi 10 MAC vengono riusati per le 10 cifre, un h per ciclo (16 cicli);
+--   argmax: la cifra con il punteggio pi� alto.
+-- 
 --   1. start = '1' per un ciclo;
 --   2. durante lo strato 1 la rete chiede i pixel uno alla volta: mette su
 --      "indirizzo" il numero k del pixel (0..63) e chi sta fuori risponde su
@@ -13,28 +12,23 @@
 --   3. quando "fine" = '1' (per un ciclo) cifra, punteggi e h sono pronti, e
 --      restano fermi fino al prossimo start.
 --
--- Stati e cicli:
---   S_RIPOSO --start--> S_CARICA1 --> S_STRATO1 --> S_CARICA2 --> S_STRATO2 --> S_FATTO --> S_RIPOSO
---                       1 ciclo:      64 cicli:      1 ciclo:      16 cicli:      1 ciclo:
---                       acc <- B1     k = 0..63      salva h,      k = 0..15      salva cifra,
---                                                    acc <- B2                    fine = '1' dopo
 
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
-use work.rete_pkg.all;
+use work.rete_pkg.all;  -- generato da Python in esporta.py
 
 entity rete is
   port (
-    clk       : in  std_logic;
-    rst       : in  std_logic;                                     -- reset sincrono, attivo alto
-    start     : in  std_logic;                                     -- '1' per un ciclo: nuova immagine
-    indirizzo : out unsigned(5 downto 0);                          -- quale pixel serve (k = 0..63)
-    pixel     : in  unsigned(PIXEL_BIT - 1 downto 0);              -- il pixel k, nello stesso ciclo
-    h         : out std_logic_vector(N_HID * H_BIT - 1 downto 0);       -- h[j] nei bit 8j+7 .. 8j
-    punteggi  : out std_logic_vector(N_OUT * ACC_BIT - 1 downto 0);     -- acc2[c] nei bit 18c+17 .. 18c
-    cifra     : out unsigned(3 downto 0);                          -- la cifra riconosciuta
-    fine      : out std_logic                                      -- '1' per un ciclo: risultati pronti
+    clk : in  std_logic;
+    rst : in  std_logic;  -- reset sincrono, attivo alto
+    start : in  std_logic;  -- '1' per un ciclo: nuova immagine
+    indirizzo : out unsigned(5 downto 0);  -- quale pixel serve (k = 0..63)
+    pixel : in  unsigned(PIXEL_BIT - 1 downto 0);  -- il pixel k, nello stesso ciclo
+    h : out std_logic_vector(N_HID * H_BIT - 1 downto 0);  -- h[j] nei bit 8j+7 .. 8j
+    punteggi : out std_logic_vector(N_OUT * ACC_BIT - 1 downto 0);  -- acc2[c] nei bit 18c+17 .. 18c
+    cifra : out unsigned(3 downto 0);  -- la cifra riconosciuta
+    fine : out std_logic  -- '1' per un ciclo: risultati pronti
   );
 end entity rete;
 
@@ -42,9 +36,9 @@ architecture rtl of rete is
 
   -- Controllo
   type stato_t is (S_RIPOSO, S_CARICA1, S_STRATO1, S_CARICA2, S_STRATO2, S_FATTO);
-  signal stato   : stato_t := S_RIPOSO;
-  signal k       : unsigned(5 downto 0) := (others => '0');   -- pixel (0..63) o h (0..15)
-  signal strato2 : std_logic;                                 -- '1' quando si lavora sullo strato 2
+  signal stato : stato_t := S_RIPOSO;
+  signal k : unsigned(5 downto 0) := (others => '0');  -- contatore: pixel (0..63) o h (0..15)
+  signal strato2 : std_logic;  -- '1' quando si lavora sullo strato 2 
 
   -- Comandi dei MAC: 0..9 lavorano in tutti e due gli strati, 10..15 solo nel primo
   signal carica1, somma1 : std_logic;
@@ -58,20 +52,20 @@ architecture rtl of rete is
   signal riga_w2 : std_logic_vector(N_OUT * PESO_BIT - 1 downto 0);
 
   type peso_t is array (0 to N_HID - 1) of signed(PESO_BIT - 1 downto 0);
-  type acc_t  is array (0 to N_HID - 1) of signed(ACC_BIT - 1 downto 0);
-  type h_t    is array (0 to N_HID - 1) of unsigned(H_BIT - 1 downto 0);
+  type acc_t is array (0 to N_HID - 1) of signed(ACC_BIT - 1 downto 0);
+  type h_t is array (0 to N_HID - 1) of unsigned(H_BIT - 1 downto 0);
   signal carica_j, somma_j : std_logic_vector(N_HID - 1 downto 0);
-  signal peso    : peso_t;
-  signal bias    : acc_t;
-  signal acc     : acc_t;
-  signal h_int   : h_t;                                     -- uscite delle ReLU
-  signal h_reg   : h_t := (others => (others => '0'));      -- h salvati per lo strato 2
+  signal peso : peso_t;
+  signal bias : acc_t;
+  signal acc : acc_t;
+  signal h_int : h_t;  -- uscite delle ReLU
+  signal h_reg : h_t := (others => (others => '0'));  -- h salvati per lo strato 2
 
   -- Argmax
   signal punteggi_int : std_logic_vector(N_OUT * ACC_BIT - 1 downto 0);
-  signal cifra_int    : unsigned(3 downto 0);
-  signal cifra_reg    : unsigned(3 downto 0) := (others => '0');
-  signal fine_reg     : std_logic := '0';
+  signal cifra_int : unsigned(3 downto 0);
+  signal cifra_reg : unsigned(3 downto 0) := (others => '0');
+  signal fine_reg : std_logic := '0';
 
 begin
 
@@ -92,12 +86,12 @@ begin
               stato <= S_CARICA1;
             end if;
 
-          when S_CARICA1 =>                  -- i 16 MAC prendono B1
-            k     <= (others => '0');
+          when S_CARICA1 =>
+            k <= (others => '0');  -- carico nei 16 MAC B1 (bias)
             stato <= S_STRATO1;
 
-          when S_STRATO1 =>                  -- un pixel per ciclo
-            if k = N_IN - 1 then
+          when S_STRATO1 =>
+            if k = N_IN - 1 then  -- un pixel per ciclo
               stato <= S_CARICA2;
             else
               k <= k + 1;
@@ -135,9 +129,9 @@ begin
   ---------------------------------------------------------------------------
   indirizzo <= k;
   ingresso  <= h_reg(to_integer(k(3 downto 0))) when strato2 = '1' else
-               resize(pixel, H_BIT);                    -- 4 bit -> 8 bit (zeri davanti)
-  riga_w1   <= W1(to_integer(k));                       -- ROM W1: riga k (k = 0..63)
-  riga_w2   <= W2(to_integer(k(3 downto 0)));           -- ROM W2: riga k (k = 0..15)
+               resize(pixel, H_BIT);  -- 4 bit -> 8 bit (zeri davanti)
+  riga_w1   <= W1(to_integer(k));  -- ROM W1: riga k (k = 0..63)
+  riga_w2   <= W2(to_integer(k(3 downto 0)));  -- ROM W2: riga k (k = 0..15)
 
   neuroni : for j in 0 to N_HID - 1 generate
 

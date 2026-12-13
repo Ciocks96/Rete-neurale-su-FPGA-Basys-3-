@@ -13,7 +13,7 @@ entity frame_rx is
     clk : in std_logic;
     rst : in std_logic;
     rx_byte : in std_logic_vector(7 downto 0);  -- buffer contenente un byte di pixel da uart_rx
-    rx_valid : in std_logic;  -- a '1' notifica rx_byte che c'è un nuovo byte 
+    rx_valid : in std_logic;  -- a '1' notifica rx_byte che c'� un nuovo byte 
     core_busy : in std_logic;  -- stato operativo della NN
     pixels : out std_logic_vector(255 downto 0);  -- 64 pixels da 4 bit dell'immagine
     start : out std_logic;  -- avvio di rete.vhd
@@ -49,7 +49,7 @@ begin
 
           when read_pixels =>
             if rx_valid = '1' then  -- uart ha mandato qualcosa?
-              if rx_byte = SYNC_BYTE then -- inizio nuova img? (0x80 a metà tx => restart)
+              if rx_byte = SYNC_BYTE then -- inizio nuova img? (0x80 a met� tx => restart)
                 pixel_index <= 0;  -- rst contatore
               elsif rx_byte(7 downto 4) = "0000" then  -- pixel valido?
                 -- scrivi i 4 bit nel buffer (LSB first)
