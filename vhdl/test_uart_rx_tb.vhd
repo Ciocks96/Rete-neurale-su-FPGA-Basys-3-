@@ -5,8 +5,8 @@ entity uart_rx_tb is
 end entity;
 
 architecture sim of uart_rx_tb is
-  constant CLOCK_PERIOD : time := 10 ns;
-  constant BIT_PERIOD : time := 1 sec / 9600;
+  constant CLOCK_PERIOD : time := 20 ns;
+  constant BIT_PERIOD : time := 1 sec / 9600;  -- 5208 CLKS_PER_BIT
   signal clk : std_logic := '0';
   signal rst : std_logic := '1';
   signal rx : std_logic := '1';
@@ -17,24 +17,25 @@ architecture sim of uart_rx_tb is
   type byte_array is array (natural range <>) of std_logic_vector(7 downto 0);
   constant EXPECTED : byte_array := (x"0F", x"80", x"00", x"0F");
 
-  procedure send_byte(signal line : out std_logic;
+  -- simula tx seriale su rx
+  procedure send_byte(signal line : out std_logic;  
                       value : std_logic_vector(7 downto 0);
                       stop : std_logic := '1') is
   begin
-    line <= '0';
+    line <= '0';  -- invia start bit -> rx si abbassa
     wait for BIT_PERIOD;
     for i in 0 to 7 loop
-      line <= value(i);
+      line <= value(i);  -- invia il byte
       wait for BIT_PERIOD;
     end loop;
-    line <= stop;
+    line <= stop;  -- invia stop bit
     wait for BIT_PERIOD;
-    line <= '1';
+    line <= '1';  -- imposta linea a riposo
   end procedure;
 begin
   clk <= not clk after CLOCK_PERIOD / 2;
 
-  dut : entity work.uart_rx
+  dut : entity work.uart_rx  -- istanza di uart_rx 
     port map (clk => clk, rst => rst, rx => rx,
               data => data, data_valid => data_valid);
 
@@ -42,7 +43,7 @@ begin
   begin
     if rising_edge(clk) and data_valid = '1' then
       if count < EXPECTED'length then
-        assert data = EXPECTED(count)
+        assert data = EXPECTED(count)  -- data uguale al byte atteso
           report "Wrong byte at position " & integer'image(count + 1)
           severity failure;
         count <= count + 1;
@@ -56,22 +57,22 @@ begin
   stimulus : process
   begin
     wait for 103 ns;
-    rst <= '0';
+    rst <= '0';  -- mantieni il reset attivo
     wait for BIT_PERIOD;
 
-    -- A short low pulse must not produce a byte.
+    -- piccolo disturbo -> non deve produrre un byte
     rx <= '0';
     wait for BIT_PERIOD / 4;
     rx <= '1';
     wait for BIT_PERIOD;
 
-    -- Valid bytes sent without gaps.
+    -- Invio di byte validi senza pause
     send_byte(rx, x"0F");
     send_byte(rx, x"80");
     send_byte(rx, x"00");
 
-    -- Invalid stop bit: discard this byte and recover.
-    send_byte(rx, x"55", '0');
+    -- test di errore di framing con recupero
+    send_byte(rx, x"55", '0');  -- uart scarta byte (stop bit basso)
     wait for BIT_PERIOD;
     send_byte(rx, x"0F");
     wait for BIT_PERIOD;

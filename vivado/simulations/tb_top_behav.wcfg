@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_top_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="rete_pkg" />
+            <top_module name="tb_top" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="3,218.000001 us"></ZoomEndTime>
+      <Cursor1Time time="845.908865 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="139"></NameColumnWidth>
+      <ValueColumnWidth column_width="128"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="14" />
+   <wave_markers>
+      <marker time="212917211" label="" />
+      <marker time="214599965" label="" />
+      <marker time="219108018" label="" />
+      <marker time="423915000" label="" />
+      <marker time="425587027" label="" />
+      <marker time="430105000" label="" />
+      <marker time="634905000" label="" />
+      <marker time="636585000" label="" />
+      <marker time="845908865" label="" />
+      <marker time="847585000" label="" />
+      <marker time="852097354" label="" />
+      <marker time="641119194" label="" />
+   </wave_markers>
+   <wvobject fp_name="/tb_top/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/btnC" type="logic">
+      <obj_property name="ElementShortName">btnC</obj_property>
+      <obj_property name="ObjectShortName">btnC</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/RsRx" type="logic">
+      <obj_property name="ElementShortName">RsRx</obj_property>
+      <obj_property name="ObjectShortName">RsRx</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/led" type="array">
+      <obj_property name="ElementShortName">led[15:0]</obj_property>
+      <obj_property name="ObjectShortName">led[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/seg" type="array">
+      <obj_property name="ElementShortName">seg[6:0]</obj_property>
+      <obj_property name="ObjectShortName">seg[6:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/dp" type="logic">
+      <obj_property name="ElementShortName">dp</obj_property>
+      <obj_property name="ObjectShortName">dp</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/an" type="array">
+      <obj_property name="ElementShortName">an[3:0]</obj_property>
+      <obj_property name="ObjectShortName">an[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/finito" type="other">
+      <obj_property name="ElementShortName">finito</obj_property>
+      <obj_property name="ObjectShortName">finito</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/FILE_VETTORI" type="array">
+      <obj_property name="ElementShortName">FILE_VETTORI[1:16]</obj_property>
+      <obj_property name="ObjectShortName">FILE_VETTORI[1:16]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/N_IMMAGINI" type="other">
+      <obj_property name="ElementShortName">N_IMMAGINI</obj_property>
+      <obj_property name="ObjectShortName">N_IMMAGINI</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/CPB" type="other">
+      <obj_property name="ElementShortName">CPB</obj_property>
+      <obj_property name="ObjectShortName">CPB</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/PERIODO" type="other">
+      <obj_property name="ElementShortName">PERIODO</obj_property>
+      <obj_property name="ObjectShortName">PERIODO</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/BIT_T" type="other">
+      <obj_property name="ElementShortName">BIT_T</obj_property>
+      <obj_property name="ObjectShortName">BIT_T</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_top/SEGMENTI" type="array">
+      <obj_property name="ElementShortName">SEGMENTI[0:9][6:0]</obj_property>
+      <obj_property name="ObjectShortName">SEGMENTI[0:9][6:0]</obj_property>
+   </wvobject>
+</wave_config>

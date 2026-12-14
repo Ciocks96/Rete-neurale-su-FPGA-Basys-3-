@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_rete_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="rete_pkg" />
+            <top_module name="tb_rete" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="766.000001 us"></ZoomEndTime>
+      <Cursor1Time time="765.072491 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="139"></NameColumnWidth>
+      <ValueColumnWidth column_width="116"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="15" />
+   <wave_markers>
+      <marker time="50000" label="" />
+      <marker time="110000" label="" />
+      <marker time="90000" label="" />
+      <marker time="1730000" label="" />
+      <marker time="1750000" label="" />
+      <marker time="3430000" label="" />
+      <marker time="3450000" label="" />
+      <marker time="765030000" label="" />
+      <marker time="765050000" label="" />
+   </wave_markers>
+   <wvobject fp_name="/tb_rete/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/rst" type="logic">
+      <obj_property name="ElementShortName">rst</obj_property>
+      <obj_property name="ObjectShortName">rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/start" type="logic">
+      <obj_property name="ElementShortName">start</obj_property>
+      <obj_property name="ObjectShortName">start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/indirizzo" type="array">
+      <obj_property name="ElementShortName">indirizzo[5:0]</obj_property>
+      <obj_property name="ObjectShortName">indirizzo[5:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/pixel" type="array">
+      <obj_property name="ElementShortName">pixel[3:0]</obj_property>
+      <obj_property name="ObjectShortName">pixel[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/h" type="array">
+      <obj_property name="ElementShortName">h[127:0]</obj_property>
+      <obj_property name="ObjectShortName">h[127:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/punteggi" type="array">
+      <obj_property name="ElementShortName">punteggi[179:0]</obj_property>
+      <obj_property name="ObjectShortName">punteggi[179:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/cifra" type="array">
+      <obj_property name="ElementShortName">cifra[3:0]</obj_property>
+      <obj_property name="ObjectShortName">cifra[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/fine" type="logic">
+      <obj_property name="ElementShortName">fine</obj_property>
+      <obj_property name="ObjectShortName">fine</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/finito" type="other">
+      <obj_property name="ElementShortName">finito</obj_property>
+      <obj_property name="ObjectShortName">finito</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/img" type="array">
+      <obj_property name="ElementShortName">img[0:63]</obj_property>
+      <obj_property name="ObjectShortName">img[0:63]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/FILE_VETTORI" type="array">
+      <obj_property name="ElementShortName">FILE_VETTORI[1:16]</obj_property>
+      <obj_property name="ObjectShortName">FILE_VETTORI[1:16]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/PERIODO" type="other">
+      <obj_property name="ElementShortName">PERIODO</obj_property>
+      <obj_property name="ObjectShortName">PERIODO</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/MAX_ERR" type="other">
+      <obj_property name="ElementShortName">MAX_ERR</obj_property>
+      <obj_property name="ObjectShortName">MAX_ERR</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_rete/MAX_CICLI" type="other">
+      <obj_property name="ElementShortName">MAX_CICLI</obj_property>
+      <obj_property name="ObjectShortName">MAX_CICLI</obj_property>
+   </wvobject>
+</wave_config>

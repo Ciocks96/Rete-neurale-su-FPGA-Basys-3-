@@ -1,16 +1,11 @@
--- Testbench della rete: legge vettori_test.txt (una riga per immagine) e
--- confronta i risultati della rete con quelli del golden model Python.
+-- Legge vettori_test.txt (una riga per immagine) e confronta
+-- i risultati della rete con quelli del Python.
 --
 -- Formato di una riga di vettori_test.txt:
 --   64 pixel | 16 valori h | 10 punteggi acc2 | cifra della rete | cifra vera
 --
 -- Per ogni immagine controlla, bit per bit, i 16 h, i 10 punteggi e la cifra.
 -- Alla fine conta anche quante cifre sono giuste rispetto a quella vera
--- (accuratezza: in Python 437 su 450 = 97,11%).
---
--- Il file viene cercato nella cartella in cui gira la simulazione. Se Vivado
--- non lo trova, mettere in FILE_VETTORI il percorso completo, con le barre /,
--- per esempio "C:/progetto_embedded/vhdl/vettori_test.txt".
 
 library ieee;
 use ieee.std_logic_1164.all;
@@ -26,22 +21,22 @@ end entity tb_rete;
 
 architecture sim of tb_rete is
 
-  constant PERIODO   : time    := 10 ns;      -- 100 MHz
-  constant MAX_ERR   : integer := 10;         -- quanti errori stampare al massimo
-  constant MAX_CICLI : integer := 1000;       -- se "fine" non arriva, ci si ferma
+  constant PERIODO : time := 20 ns;  -- 50 MHz
+  constant MAX_ERR : integer := 10;  -- # max errori da stampare
+  constant MAX_CICLI : integer := 1000;  -- watchdog: se "fine" non arriva, ci si ferma
 
-  signal clk       : std_logic := '0';
-  signal rst       : std_logic := '1';
-  signal start     : std_logic := '0';
+  signal clk : std_logic := '0';
+  signal rst : std_logic := '1';
+  signal start : std_logic := '0';
   signal indirizzo : unsigned(5 downto 0);
-  signal pixel     : unsigned(PIXEL_BIT - 1 downto 0);
-  signal h         : std_logic_vector(N_HID * H_BIT - 1 downto 0);
-  signal punteggi  : std_logic_vector(N_OUT * ACC_BIT - 1 downto 0);
-  signal cifra     : unsigned(3 downto 0);
-  signal fine      : std_logic;
-  signal finito    : boolean := false;
+  signal pixel : unsigned(PIXEL_BIT - 1 downto 0);
+  signal h : std_logic_vector(N_HID * H_BIT - 1 downto 0);
+  signal punteggi : std_logic_vector(N_OUT * ACC_BIT - 1 downto 0);
+  signal cifra : unsigned(3 downto 0);
+  signal fine : std_logic;
+  signal finito : boolean := false;
 
-  -- L'immagine corrente: fa da "memoria" che risponde all'indirizzo chiesto dalla rete
+  -- Immagine corrente: fa da "memoria" che risponde all'indirizzo chiesto dalla NN
   type img_t is array (0 to N_IN - 1) of integer;
   signal img : img_t := (others => 0);
 
@@ -54,23 +49,23 @@ begin
 
   clk <= not clk after PERIODO / 2 when not finito;
 
-  pixel <= to_unsigned(img(to_integer(indirizzo)), PIXEL_BIT);
+  pixel <= to_unsigned(img(to_integer(indirizzo)), PIXEL_BIT);  -- fornisce l'indirizzo appena NN la richiede
 
   process
-    file f               : text;
-    variable stato_file  : file_open_status;
-    variable riga        : line;
-    variable v           : integer;
-    variable nuova       : img_t;
-    variable atteso      : integer;
-    variable ottenuto    : integer;
-    variable cicli       : integer := 0;
-    variable n_img       : integer := 0;    -- immagini provate
-    variable n_err       : integer := 0;    -- errori stampati finora
-    variable err_h       : integer := 0;    -- h sbagliati
-    variable err_p       : integer := 0;    -- punteggi sbagliati
-    variable err_c       : integer := 0;    -- cifre diverse dal Python
-    variable giuste      : integer := 0;    -- cifre uguali a quella vera
+    file f : text;
+    variable stato_file : file_open_status;
+    variable riga : line;
+    variable v : integer;
+    variable nuova : img_t;
+    variable atteso : integer;
+    variable ottenuto : integer;
+    variable cicli : integer := 0;
+    variable n_img : integer := 0;   -- immagini provate
+    variable n_err : integer := 0;   -- errori stampati finora
+    variable err_h : integer := 0;   -- h sbagliati
+    variable err_p : integer := 0;   -- punteggi sbagliati
+    variable err_c : integer := 0;   -- cifre diverse dal Python
+    variable giuste : integer := 0;   -- cifre uguali a quella vera
 
     -- stampa un errore (solo i primi MAX_ERR)
     procedure segnala (cosa : string; att, ott : integer) is
@@ -84,7 +79,7 @@ begin
     end procedure;
 
   begin
-    file_open(stato_file, f, FILE_VETTORI, read_mode);
+    file_open(stato_file, f, FILE_VETTORI, read_mode);  -- apri vettori_test.txt
     assert stato_file = open_ok
       report "non trovo il file " & FILE_VETTORI & ": vedi il commento in cima a tb_rete.vhd"
       severity failure;
@@ -95,11 +90,11 @@ begin
     rst <= '0';
     wait until rising_edge(clk);
 
-    while not endfile(f) loop
+    while not endfile(f) loop  -- cicla finch� ci sono immagini
       readline(f, riga);
-      next when riga'length = 0;            -- salta eventuali righe vuote
+      next when riga'length = 0;  -- salta eventuali righe vuote
 
-      -- 64 pixel
+      -- caricamento 64 pixel
       for k in 0 to N_IN - 1 loop
         read(riga, v);
         nuova(k) := v;
@@ -120,7 +115,7 @@ begin
           severity failure;
       end loop;
 
-      -- 16 h
+      -- 16 valori di h (strato 1)
       for j in 0 to N_HID - 1 loop
         read(riga, atteso);
         ottenuto := to_integer(unsigned(h(H_BIT * j + H_BIT - 1 downto H_BIT * j)));
@@ -130,7 +125,7 @@ begin
         end if;
       end loop;
 
-      -- 10 punteggi
+      -- verifica dei 10 punteggi (strato 2)
       for c in 0 to N_OUT - 1 loop
         read(riga, atteso);
         ottenuto := to_integer(signed(punteggi(ACC_BIT * c + ACC_BIT - 1 downto ACC_BIT * c)));
@@ -140,7 +135,7 @@ begin
         end if;
       end loop;
 
-      -- cifra della rete (Python) e cifra vera
+      -- verifica della cifra della NN (Python) e cifra vera predetta
       read(riga, atteso);
       ottenuto := to_integer(cifra);
       if ottenuto /= atteso then

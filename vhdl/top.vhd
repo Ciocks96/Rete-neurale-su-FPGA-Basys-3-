@@ -26,6 +26,7 @@ architecture rtl of top is
   component clk_wiz_50Mhz
     port (
       clk_out1 : out std_logic;
+      reset : in std_logic;
       clk_in1 : in  std_logic
     );
   end component;
@@ -61,6 +62,7 @@ begin
   u_clk_wiz : clk_wiz_50Mhz
     port map (
       clk_in1 => clk,
+      reset => '0',
       clk_out1 => clk_50
     );
 
