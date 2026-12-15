@@ -295,5 +295,5 @@ set_property IOSTANDARD LVCMOS33 [get_ports RsRx]
 
 
 ## Configurazione alimentazione
-set_property CONFIG_VOLTAGE 3.3 [current_design]  # pin di configurazione lavorano a 3.3V
-set_property CFGBVS VCCO [current_design]  # seleziona l'intervallo di tensione dei pin di configurazione a VCCO
+set_property CONFIG_VOLTAGE 3.3 [current_design]
+set_property CFGBVS VCCO [current_design]

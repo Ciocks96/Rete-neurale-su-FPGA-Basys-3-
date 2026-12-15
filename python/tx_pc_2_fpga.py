@@ -6,7 +6,7 @@ import csv
 from itertools import islice
 import serial
 
-numero_immagine = 448
+numero_immagine = 45
 porta = "COM4"
 
 with open("pixel_fpga.csv", newline="", encoding="utf-8") as file:
