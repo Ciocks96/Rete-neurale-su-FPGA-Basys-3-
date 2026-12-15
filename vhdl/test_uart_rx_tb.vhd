@@ -6,13 +6,15 @@ end entity;
 
 architecture sim of uart_rx_tb is
   constant CLOCK_PERIOD : time := 20 ns;
-  constant BIT_PERIOD : time := 1 sec / 9600;  -- 5208 CLKS_PER_BIT
+  constant CLKS_PER_BIT : positive := 5208;
+  constant BIT_PERIOD : time := CLKS_PER_BIT * CLOCK_PERIOD;
   signal clk : std_logic := '0';
   signal rst : std_logic := '1';
   signal rx : std_logic := '1';
   signal data : std_logic_vector(7 downto 0);
   signal data_valid : std_logic;
   signal count : natural := 0;
+  signal done : boolean := false;
 
   type byte_array is array (natural range <>) of std_logic_vector(7 downto 0);
   constant EXPECTED : byte_array := (x"0F", x"80", x"00", x"0F");
@@ -33,9 +35,10 @@ architecture sim of uart_rx_tb is
     line <= '1';  -- imposta linea a riposo
   end procedure;
 begin
-  clk <= not clk after CLOCK_PERIOD / 2;
+  clk <= not clk after CLOCK_PERIOD / 2 when not done;
 
   dut : entity work.uart_rx  -- istanza di uart_rx 
+    generic map (CLKS_PER_BIT => CLKS_PER_BIT)
     port map (clk => clk, rst => rst, rx => rx,
               data => data, data_valid => data_valid);
 
